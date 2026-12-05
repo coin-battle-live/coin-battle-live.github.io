@@ -337,11 +337,18 @@ dialog.zoom::backdrop{background:rgba(13,16,24,.74)}
 dialog.zoom img{display:block;max-width:100%;max-height:calc(94vh - 52px);width:auto;height:auto;margin:0 auto}
 dialog.zoom form{display:flex;justify-content:flex-end;padding:8px}
 .zx{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:7px 12px;cursor:pointer}
+.pair{display:grid;grid-template-columns:20fr 9fr;gap:16px;align-items:end}
+.plab{margin:0 0 8px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.photo.mob img{aspect-ratio:4/5}
+.anywhere{display:flex;align-items:center;gap:9px;margin:-6px 0 24px;font-size:16.5px;font-weight:700;color:var(--navy)}
+.anywhere svg{flex:none}
 @media (min-width:980px){
   .wrap.hero{grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
   .hero .hero-fig{margin-top:0}
 }
 @media (max-width:719px){
+  .pair{grid-template-columns:1fr;gap:18px}
+  .pcol:last-child{max-width:330px}
   .photos2{gap:10px}
   .zbtn{right:8px;bottom:8px;font-size:12.5px;padding:6px 9px}
 }
@@ -433,6 +440,7 @@ footer p{margin:0 0 6px}
     <p class="status" data-i18n="hero.status">출시 준비 중입니다. 지금은 사전 신청만 받습니다.</p>
     <h1 data-i18n="hero.h1">내가 정한 가격 알림,<br>운영자의 체결 소식</h1>
     <p class="lead" data-i18n="hero.lead">내가 정한 가격에 도달하면 알림을 받습니다. 운영자의 거래는 청산이 끝난 뒤, 선택한 코인 1종의 체결 소식으로 받아봅니다.</p>
+    <p class="anywhere"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.2h3" stroke-linecap="round"/></svg><span data-i18n="ph.anywhere">언제 어디서나 내 폰으로 손쉽게 설정</span></p>
     <dl class="offer">
       <div>
         <dt data-i18n="hero.plan">월 구독료</dt>
@@ -489,25 +497,25 @@ footer p{margin:0 0 6px}
     <div class="stage">
 
       <figure class="view" id="view1" role="tabpanel" aria-labelledby="tab1" data-v="1">
-        <div class="photo">
-          <img class="dimg" data-dimg="battle" src="img/dash/battle_ko.webp" srcset="img/dash/battle_ko_m.webp 960w, img/dash/battle_ko.webp 1600w" sizes="(min-width:1140px) 1056px, 100vw" width="1600" height="900" alt="모니터에 띄운 전장형 대시보드" data-i18n-alt="ph.battle.alt" loading="lazy" decoding="async">
-          <button type="button" class="zbtn" data-zoom="battle"><span data-i18n="ph.zoom">화면 크게 보기</span></button>
+        <div class="pair">
+          <div class="pcol"><p class="plab" data-i18n="ph.web">웹 (PC·태블릿)</p><div class="photo"><img class="dimg" data-dimg="battle" src="img/dash/battle_ko.webp" srcset="img/dash/battle_ko_m.webp 960w, img/dash/battle_ko.webp 1600w" sizes="(min-width:1140px) 720px, 100vw" width="1600" height="900" alt="모니터에 띄운 전장형 대시보드" data-i18n-alt="ph.battle.alt" loading="lazy" decoding="async"><button type="button" class="zbtn" data-zoom="battle"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div></div>
+          <div class="pcol"><p class="plab" data-i18n="ph.app">모바일 웹앱</p><div class="photo mob"><img class="dimg" data-dimg="battle_m" src="img/dash/battle_m_ko.webp" srcset="img/dash/battle_m_ko_m.webp 960w, img/dash/battle_m_ko.webp 1600w" sizes="(min-width:1140px) 330px, 80vw" width="1600" height="900" alt="휴대폰 웹앱으로 본 전장형 대시보드" data-i18n-alt="ph.battle_m.alt" loading="lazy" decoding="async" style="object-position:34% 50%"><button type="button" class="zbtn" data-zoom="battle_m"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div></div>
         </div>
         <figcaption data-i18n="d.c1">전장형: 방송과 같은 실사풍 전장 위에 내 가격을 그립니다. 익절가는 적 본진, 손절가는 성벽, 현재가는 전선입니다.</figcaption>
       </figure>
 
       <figure class="view" id="view2" role="tabpanel" aria-labelledby="tab2" data-v="2" hidden>
-        <div class="photo">
-          <img class="dimg" data-dimg="chart" src="img/dash/chart_ko.webp" srcset="img/dash/chart_ko_m.webp 960w, img/dash/chart_ko.webp 1600w" sizes="(min-width:1140px) 1056px, 100vw" width="1600" height="900" alt="노트북에 띄운 차트형 대시보드" data-i18n-alt="ph.chart.alt" loading="lazy" decoding="async">
-          <button type="button" class="zbtn" data-zoom="chart"><span data-i18n="ph.zoom">화면 크게 보기</span></button>
+        <div class="pair">
+          <div class="pcol"><p class="plab" data-i18n="ph.web">웹 (PC·태블릿)</p><div class="photo"><img class="dimg" data-dimg="chart" src="img/dash/chart_ko.webp" srcset="img/dash/chart_ko_m.webp 960w, img/dash/chart_ko.webp 1600w" sizes="(min-width:1140px) 720px, 100vw" width="1600" height="900" alt="노트북에 띄운 차트형 대시보드" data-i18n-alt="ph.chart.alt" loading="lazy" decoding="async"><button type="button" class="zbtn" data-zoom="chart"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div></div>
+          <div class="pcol"><p class="plab" data-i18n="ph.app">모바일 웹앱</p><div class="photo mob"><img class="dimg" data-dimg="chart_m" src="img/dash/chart_m_ko.webp" srcset="img/dash/chart_m_ko_m.webp 960w, img/dash/chart_m_ko.webp 1600w" sizes="(min-width:1140px) 330px, 80vw" width="1600" height="900" alt="휴대폰 웹앱으로 본 차트형 대시보드" data-i18n-alt="ph.chart_m.alt" loading="lazy" decoding="async" style="object-position:29% 50%"><button type="button" class="zbtn" data-zoom="chart_m"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div></div>
         </div>
         <figcaption data-i18n="d.c2">차트형: 캔들 차트에 내 진입·익절·손절 선을 긋고, 가격이 닿은 자리에 알림 표시를 남깁니다.</figcaption>
       </figure>
 
       <figure class="view" id="view3" role="tabpanel" aria-labelledby="tab3" data-v="3" hidden>
-        <div class="photo">
-          <img class="dimg" data-dimg="control" src="img/dash/control_ko.webp" srcset="img/dash/control_ko_m.webp 960w, img/dash/control_ko.webp 1600w" sizes="(min-width:1140px) 1056px, 100vw" width="1600" height="900" alt="태블릿에 띄운 관제판형 대시보드" data-i18n-alt="ph.control.alt" loading="lazy" decoding="async">
-          <button type="button" class="zbtn" data-zoom="control"><span data-i18n="ph.zoom">화면 크게 보기</span></button>
+        <div class="pair">
+          <div class="pcol"><p class="plab" data-i18n="ph.web">웹 (PC·태블릿)</p><div class="photo"><img class="dimg" data-dimg="control" src="img/dash/control_ko.webp" srcset="img/dash/control_ko_m.webp 960w, img/dash/control_ko.webp 1600w" sizes="(min-width:1140px) 720px, 100vw" width="1600" height="900" alt="태블릿에 띄운 관제판형 대시보드" data-i18n-alt="ph.control.alt" loading="lazy" decoding="async"><button type="button" class="zbtn" data-zoom="control"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div></div>
+          <div class="pcol"><p class="plab" data-i18n="ph.app">모바일 웹앱</p><div class="photo mob"><img class="dimg" data-dimg="control_m" src="img/dash/control_m_ko.webp" srcset="img/dash/control_m_ko_m.webp 960w, img/dash/control_m_ko.webp 1600w" sizes="(min-width:1140px) 330px, 80vw" width="1600" height="900" alt="휴대폰 웹앱으로 본 관제판형 대시보드" data-i18n-alt="ph.control_m.alt" loading="lazy" decoding="async" style="object-position:37% 50%"><button type="button" class="zbtn" data-zoom="control_m"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div></div>
         </div>
         <figcaption data-i18n="d.c3">관제판형: 코인 여러 개를 한 화면에서 봅니다. 가격이 내 진입가에 가까워지면 카드 테두리 색이 바뀝니다.</figcaption>
       </figure>
@@ -551,7 +559,7 @@ footer p{margin:0 0 6px}
         <p class="fine" data-i18n="ret.kn">코인별 기여는 그날 시작 잔고 대비 그 코인에서 난 손익입니다.</p>
       </details>
       <!-- BEGIN DAILY RETURNS -->
-    <script type="application/json" id="retData">{"asof":"2026-12-05 18:31","partial":true,"method":"time-weighted, realized (P&L+fees+funding), deposits excluded","days":[{"d":"2026-11-17","r":-0.19,"c":-0.19,"k":{"BTC":-0.04,"ETH":-0.02,"XRP":-0.03,"SOL":-0.07,"DOGE":-0.02}},{"d":"2026-11-18","r":-0.02,"c":-0.21,"k":{"BTC":0.01,"SOL":-0.03}},{"d":"2026-11-19","r":-0.36,"c":-0.57,"k":{"BTC":2.29,"ETH":-1.12,"XRP":-0.21,"SOL":-1.14,"DOGE":-0.24,"BNB":0.06}},{"d":"2026-11-20","r":-0.13,"c":-0.7,"k":{"BTC":-0.01,"ETH":-0.13,"XRP":0.01,"SOL":0.01}},{"d":"2026-11-21","r":-4.3,"c":-4.97,"k":{"BTC":-0.02,"ETH":-2.12,"SOL":-0.05,"DOGE":-2.09,"BNB":-0.02}},{"d":"2026-11-22","r":1.58,"c":-3.47,"k":{"BTC":-0.01,"ETH":-0.02,"XRP":1.27,"SOL":-0.02,"DOGE":-0.01,"BNB":0.37}},{"d":"2026-11-23","r":0.74,"c":-2.76,"k":{"BTC":0.22,"ETH":-0.01,"XRP":0.42,"SOL":0.26,"DOGE":-0.01,"BNB":-0.15}},{"d":"2026-11-24","r":-0.23,"c":-2.98,"k":{"BTC":-0.03,"ETH":-0.02,"XRP":-0.05,"SOL":-0.1,"DOGE":-0.01,"BNB":-0.02}},{"d":"2026-11-25","r":-0.22,"c":-3.19,"k":{"BTC":0.02,"ETH":-0.18,"SOL":-0.01,"DOGE":-0.17,"BNB":0.12}},{"d":"2026-11-26","r":0.03,"c":-3.17,"k":{"BTC":0.01,"ETH":-0.01,"XRP":0.02,"SOL":0.01}},{"d":"2026-11-27","r":-1.86,"c":-4.96,"k":{"BTC":-1.02,"ETH":-0.01,"XRP":0.03,"SOL":-1.19,"DOGE":0.34}},{"d":"2026-11-28","r":-0.36,"c":-5.3,"k":{"BTC":0.26,"ETH":-0.01,"XRP":-0.23,"SOL":-0.51,"DOGE":0.3,"BNB":-0.17}},{"d":"2026-11-29","r":-1.2,"c":-6.44,"k":{"BTC":-0.04,"ETH":-1.42,"XRP":0.2,"SOL":0.09,"DOGE":-0.02,"BNB":-0.01}},{"d":"2026-11-30","r":-0.41,"c":-6.82,"k":{"BTC":0.04,"ETH":-0.11,"XRP":-0.01,"DOGE":-0.32,"BNB":-0.01}},{"d":"2026-12-01","r":-0.27,"c":-7.07,"k":{"BTC":-0.01,"ETH":-0.01,"XRP":0.01,"SOL":-0.12,"DOGE":-0.13,"BNB":-0.01}},{"d":"2026-12-02","r":-3.29,"c":-10.12,"k":{"BTC":-1.32,"XRP":-0.19,"SOL":-0.14,"DOGE":-0.01,"BNB":-1.63}},{"d":"2026-12-03","r":22.4,"c":10.01,"k":{"BTC":17.55,"ETH":-0.86,"XRP":3.9,"SOL":0.23,"DOGE":1.65,"BNB":-0.06}},{"d":"2026-12-04","r":0.31,"c":10.35,"k":{"BTC":-0.09,"ETH":-0.16,"XRP":0.68,"SOL":-0.04,"DOGE":-0.02,"BNB":-0.07}},{"d":"2026-12-05","r":84.23,"c":103.31,"k":{"BTC":56.1,"ETH":-1.61,"XRP":0.81,"SOL":6.99,"DOGE":4.11,"BNB":17.85}}]}</script>
+    <script type="application/json" id="retData">{"asof":"2026-12-05 18:47","partial":true,"method":"time-weighted, realized (P&L+fees+funding), deposits excluded","days":[{"d":"2026-11-17","r":-0.19,"c":-0.19,"k":{"BTC":-0.04,"ETH":-0.02,"XRP":-0.03,"SOL":-0.07,"DOGE":-0.02}},{"d":"2026-11-18","r":-0.02,"c":-0.21,"k":{"BTC":0.01,"SOL":-0.03}},{"d":"2026-11-19","r":-0.36,"c":-0.57,"k":{"BTC":2.29,"ETH":-1.12,"XRP":-0.21,"SOL":-1.14,"DOGE":-0.24,"BNB":0.06}},{"d":"2026-11-20","r":-0.13,"c":-0.7,"k":{"BTC":-0.01,"ETH":-0.13,"XRP":0.01,"SOL":0.01}},{"d":"2026-11-21","r":-4.3,"c":-4.97,"k":{"BTC":-0.02,"ETH":-2.12,"SOL":-0.05,"DOGE":-2.09,"BNB":-0.02}},{"d":"2026-11-22","r":1.58,"c":-3.47,"k":{"BTC":-0.01,"ETH":-0.02,"XRP":1.27,"SOL":-0.02,"DOGE":-0.01,"BNB":0.37}},{"d":"2026-11-23","r":0.74,"c":-2.76,"k":{"BTC":0.22,"ETH":-0.01,"XRP":0.42,"SOL":0.26,"DOGE":-0.01,"BNB":-0.15}},{"d":"2026-11-24","r":-0.23,"c":-2.98,"k":{"BTC":-0.03,"ETH":-0.02,"XRP":-0.05,"SOL":-0.1,"DOGE":-0.01,"BNB":-0.02}},{"d":"2026-11-25","r":-0.22,"c":-3.19,"k":{"BTC":0.02,"ETH":-0.18,"SOL":-0.01,"DOGE":-0.17,"BNB":0.12}},{"d":"2026-11-26","r":0.03,"c":-3.17,"k":{"BTC":0.01,"ETH":-0.01,"XRP":0.02,"SOL":0.01}},{"d":"2026-11-27","r":-1.86,"c":-4.96,"k":{"BTC":-1.02,"ETH":-0.01,"XRP":0.03,"SOL":-1.19,"DOGE":0.34}},{"d":"2026-11-28","r":-0.36,"c":-5.3,"k":{"BTC":0.26,"ETH":-0.01,"XRP":-0.23,"SOL":-0.51,"DOGE":0.3,"BNB":-0.17}},{"d":"2026-11-29","r":-1.2,"c":-6.44,"k":{"BTC":-0.04,"ETH":-1.42,"XRP":0.2,"SOL":0.09,"DOGE":-0.02,"BNB":-0.01}},{"d":"2026-11-30","r":-0.41,"c":-6.82,"k":{"BTC":0.04,"ETH":-0.11,"XRP":-0.01,"DOGE":-0.32,"BNB":-0.01}},{"d":"2026-12-01","r":-0.27,"c":-7.07,"k":{"BTC":-0.01,"ETH":-0.01,"XRP":0.01,"SOL":-0.12,"DOGE":-0.13,"BNB":-0.01}},{"d":"2026-12-02","r":-3.29,"c":-10.12,"k":{"BTC":-1.32,"XRP":-0.19,"SOL":-0.14,"DOGE":-0.01,"BNB":-1.63}},{"d":"2026-12-03","r":22.4,"c":10.01,"k":{"BTC":17.55,"ETH":-0.86,"XRP":3.9,"SOL":0.23,"DOGE":1.65,"BNB":-0.06}},{"d":"2026-12-04","r":0.31,"c":10.35,"k":{"BTC":-0.09,"ETH":-0.16,"XRP":0.68,"SOL":-0.04,"DOGE":-0.02,"BNB":-0.07}},{"d":"2026-12-05","r":84.23,"c":103.31,"k":{"BTC":56.1,"ETH":-1.61,"XRP":0.81,"SOL":6.99,"DOGE":4.11,"BNB":17.85}}]}</script>
       <!-- END DAILY RETURNS -->
     </div>
 <!-- /일별 수익률 그래프 -->
@@ -734,6 +742,12 @@ tabs.forEach(function(t, i){
 });
 var T = {
 en:{
+ "ph.anywhere":"Set it up easily from your phone, anytime, anywhere",
+ "ph.web":"Web (PC & tablet)",
+ "ph.app":"Mobile web app",
+ "ph.battle_m.alt":"Battlefield dashboard in the mobile web app",
+ "ph.chart_m.alt":"Chart dashboard in the mobile web app",
+ "ph.control_m.alt":"Control-room dashboard in the mobile web app",
  "ph.note":"Staged photo. The screens are dashboard examples and the numbers are for illustration.",
  "ph.zoom":"View screen full size",
  "ph.close":"Close",
@@ -876,6 +890,12 @@ en:{
  "ap.subject":"[Crypto Battle LIVE] Pre-registration"
 },
 ja:{
+ "ph.anywhere":"いつでもどこでも、自分のスマホで簡単に設定",
+ "ph.web":"Web（PC・タブレット）",
+ "ph.app":"モバイルWebアプリ",
+ "ph.battle_m.alt":"スマホのWebアプリで見る戦場型ダッシュボード",
+ "ph.chart_m.alt":"スマホのWebアプリで見るチャート型ダッシュボード",
+ "ph.control_m.alt":"スマホのWebアプリで見る管制盤型ダッシュボード",
  "ph.note":"イメージ写真です。画面はダッシュボードの例で、数値は説明用です。",
  "ph.zoom":"画面を拡大",
  "ph.close":"閉じる",
@@ -1018,6 +1038,12 @@ ja:{
  "ap.subject":"[Crypto Battle LIVE] 事前登録"
 },
 zh:{
+ "ph.anywhere":"随时随地，用自己的手机轻松设置",
+ "ph.web":"网页（电脑·平板）",
+ "ph.app":"移动网页应用",
+ "ph.battle_m.alt":"手机网页应用中的战场型仪表盘",
+ "ph.chart_m.alt":"手机网页应用中的图表型仪表盘",
+ "ph.control_m.alt":"手机网页应用中的监控板型仪表盘",
  "ph.note":"示意照片。屏幕为仪表盘示例，数字仅作说明。",
  "ph.zoom":"放大查看屏幕",
  "ph.close":"关闭",
