@@ -300,6 +300,9 @@ h3{font-size:19px;line-height:1.4;margin:52px 0 16px}
 .apply-form select{display:block;width:100%;max-width:320px;min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:6px;background:#fff;color:var(--ink);font:inherit}
 .apply-form .btn{display:inline-flex;align-items:center;gap:10px;margin:16px 0}
 
+.contact-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:18px}
+.contact-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+
 /* 위험·질문 */
 .risk{list-style:none;margin:0;padding:0;border:1px solid var(--rule);border-left:4px solid var(--tally);border-radius:4px}
 .risk li{padding:14px 18px;border-bottom:1px solid var(--rule)}
@@ -327,8 +330,11 @@ footer p{margin:0 0 6px}
 @media (max-width:719px){
   .offer>div{grid-template-columns:minmax(86px,29%) 1fr;column-gap:12px}
 }
-.ls{display:none}
-@media (max-width:430px){.langs .lf{display:none}.langs .ls{display:inline}.top .wrap{gap:12px}}
+@media (max-width:560px){
+  html{scroll-padding-top:108px}
+  .top .wrap{height:auto;min-height:60px;padding-block:8px;flex-wrap:wrap;gap:8px 18px}
+  .langs button{min-height:34px;padding:5px 8px}
+}
 @media (max-width:719px){
   .tabs{grid-template-columns:repeat(2,1fr);gap:8px}
   .tl{font-size:14px}
@@ -348,9 +354,13 @@ footer p{margin:0 0 6px}
     <nav class="nav" aria-label="menu">
       <a href="#compare" data-i18n="nav.compare">이용 요금</a>
       <a href="#apply" data-i18n="nav.apply">사전 신청</a>
+      <a href="#contact" data-i18n="contact.h">문의</a>
     </nav>
     <div class="langs" role="group" aria-label="Language">
-      <button type="button" data-lang="ko" lang="ko" aria-label="한국어"><span class="lf">한국어</span><span class="ls">KO</span></button><button type="button" data-lang="en" lang="en" aria-label="English">EN</button><button type="button" data-lang="ja" lang="ja" aria-label="日本語"><span class="lf">日本語</span><span class="ls">JA</span></button><button type="button" data-lang="zh" lang="zh" aria-label="中文">中文</button>
+      <button type="button" data-lang="ko" lang="ko">한국어</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-lang="zh" lang="zh-Hans">简体中文</button>
     </div>
   </div>
 </header>
@@ -649,6 +659,17 @@ footer p{margin:0 0 6px}
     </form>
   </div>
 </section>
+<section class="sec" id="contact">
+  <div class="wrap">
+    <h2 data-i18n="contact.h">문의</h2>
+    <div class="contact-links">
+      <a id="telegramContact" href="https://t.me/coinbattlelive_alerts_bot?start=contact_ko" data-i18n="contact.telegram">텔레그램 1:1 문의</a>
+      <a href="mailto:shinsenseang@gmail.com" data-i18n="contact.email">이메일 문의</a>
+    </div>
+    <p class="fine">shinsenseang@gmail.com</p>
+    <p class="fine" data-i18n="contact.telegramStatus">텔레그램 1:1 문의는 연결 준비 중입니다. 현재 문의는 이메일로 받습니다.</p>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -756,6 +777,10 @@ tabs.forEach(function(t, i){
 });
 var T = {
 en:{
+ "contact.telegramStatus":"Telegram support is being set up. For now, please contact us by email.",
+ "contact.h":"Contact",
+ "contact.telegram":"Telegram 1-to-1 support",
+ "contact.email":"Email support",
  "history.link":"Verified trade history",
  "history.h":"Daily record of confirmed position closes",
  "history.p":"The table shows dates in the past 30 days when a full close was confirmed in the operator’s account. Counts are grouped by coin and date in Korea time.",
@@ -865,6 +890,10 @@ en:{
  "ap.subject":"[Crypto Battle LIVE] Pre-registration"
 },
 ja:{
+ "contact.telegramStatus":"Telegramでの個別対応を準備しています。現在はメールでお問い合わせください。",
+ "contact.h":"お問い合わせ",
+ "contact.telegram":"Telegramで個別に問い合わせる",
+ "contact.email":"メールで問い合わせる",
  "history.link":"確認済みの決済記録",
  "history.h":"日別の決済確認記録",
  "history.p":"過去30日間に運営者の口座で全決済を確認できた日を掲載しています。銘柄別の件数を韓国時間で集計しています。",
@@ -974,6 +1003,10 @@ ja:{
  "ap.subject":"[Crypto Battle LIVE] 事前登録"
 },
 zh:{
+ "contact.telegramStatus":"Telegram 一对一咨询正在开通，现阶段请通过邮件联系我们。",
+ "contact.h":"联系我们",
+ "contact.telegram":"Telegram 一对一咨询",
+ "contact.email":"邮件咨询",
  "history.link":"已核实的平仓记录",
  "history.h":"每日平仓确认记录",
  "history.p":"表中仅列出最近30天内运营者账户确认全部平仓的日期。按币种和韩国时间的日期统计。",
@@ -1126,6 +1159,10 @@ function setLang(l){
   if (LANGS.indexOf(l) < 0) l = "ko";
   cur = l;
   document.documentElement.lang = l;
+  var telegramContact = document.getElementById("telegramContact");
+  var contactLink = new URL(telegramContact.href);
+  contactLink.searchParams.set("start", "contact_" + l);
+  telegramContact.href = contactLink.href;
   if (l === "ja") loadJaFont();
   nodes.forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
