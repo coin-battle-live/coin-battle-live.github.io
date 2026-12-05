@@ -284,6 +284,68 @@ h3{font-size:19px;line-height:1.4;margin:52px 0 16px}
 .mc .prow2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-size:14px}
 .mc .prow2 .seg{width:190px}
 
+/* 일별 수익률 그래프 */
+.ret{margin:8px 0 8px}
+.ret h3{margin-top:44px}
+.ret-fig{position:relative;margin:0;max-width:980px}
+.ret-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 40px;padding:0 0 16px;border-bottom:1px solid var(--rule)}
+.ret-total .lab{display:block;font-size:14px;font-weight:600;color:var(--ink2)}
+.ret-total strong{display:block;font-size:46px;line-height:1.08;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.ret-sum{flex:1 1 320px;max-width:40em;margin:0;font-size:15px;color:var(--ink2)}
+.ret-chart{margin-top:12px;border-radius:4px;touch-action:pan-y;cursor:crosshair}
+.ret-chart svg{display:block;width:100%;height:auto;overflow:visible;font-family:inherit}
+.ret-chart text{font-variant-numeric:tabular-nums}
+.ret-tip{position:absolute;z-index:3;width:max-content;min-width:176px;max-width:250px;padding:10px 12px 11px;background:#fff;border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 24px rgba(21,24,30,.12);font-size:13.5px;line-height:1.45;pointer-events:none}
+.ret-tip .dt{margin-bottom:6px;font-size:13px;color:var(--ink2)}
+.ret-tip .row{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.ret-tip .row i{flex:none;width:14px;height:2px;border-radius:1px}
+.ret-tip .row b{font-size:15.5px;color:var(--ink)}
+.ret-tip .row span{color:var(--ink2)}
+.ret-tip .more{margin-top:7px;padding-top:7px;border-top:1px solid #E6E9EE;color:var(--ink2);font-variant-numeric:tabular-nums}
+.ret-tip .more div+div{margin-top:2px}
+.ret-tip .ks{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:1px 14px;color:var(--ink)}
+.ret-note{max-width:60em}
+.ret-table{margin-top:18px}
+.ret-table summary{display:inline-flex;align-items:center;gap:12px;padding:8px 0;font-weight:600;color:var(--navy);cursor:pointer}
+.ret-table table{max-width:820px;margin-top:8px;font-variant-numeric:tabular-nums}
+.ret-table td{white-space:nowrap}
+.ret-table td.k{white-space:normal;font-weight:400;color:var(--ink2);text-align:left}
+.ret-table td.k span{display:inline-block;margin-right:.8em;white-space:nowrap}
+.ret-table td.k b{color:var(--ink);font-weight:600}
+.ret-table td.up{color:#156C47}.ret-table td.dn{color:#A61B24}
+@media (max-width:560px){
+  .ret-total strong{font-size:38px}
+  .ret-table th,.ret-table td{padding:10px 8px;font-size:14.5px}
+}
+/* /일별 수익률 그래프 */
+/* 실사 사진 */
+.photo{position:relative;margin:0}
+.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#D9DEE6;box-shadow:0 1px 2px rgba(21,24,30,.08),0 12px 32px -12px rgba(21,24,30,.28)}
+.hero .photo img{aspect-ratio:3/2;object-position:50% 58%}
+.hero-fig figcaption{font-size:13px}
+#semi .stage{background:none;border-radius:0;padding:0}
+#semi .view figcaption{max-width:46em;margin:18px 0 0;text-align:left;font-size:15.5px}
+.photos2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photos2 .photo img{aspect-ratio:4/5;object-position:44% 50%}
+.thumb{aspect-ratio:16/10;background:#D9DEE6}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.tab[data-v="4"] .thumb img{object-position:44% 40%}
+.zbtn{position:absolute;right:12px;bottom:12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid rgba(21,24,30,.12);border-radius:6px;padding:8px 12px;cursor:zoom-in;backdrop-filter:blur(4px)}
+.zbtn:hover{background:#fff}
+dialog.zoom{padding:0;border:0;border-radius:8px;max-width:min(1400px,96vw);max-height:94vh;background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.35);overflow:auto}
+dialog.zoom::backdrop{background:rgba(13,16,24,.74)}
+dialog.zoom img{display:block;max-width:100%;max-height:calc(94vh - 52px);width:auto;height:auto;margin:0 auto}
+dialog.zoom form{display:flex;justify-content:flex-end;padding:8px}
+.zx{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:#fff;border:1px solid var(--rule);border-radius:6px;padding:7px 12px;cursor:pointer}
+@media (min-width:980px){
+  .wrap.hero{grid-template-columns:1fr 1.08fr;gap:56px;align-items:center}
+  .hero .hero-fig{margin-top:0}
+}
+@media (max-width:719px){
+  .photos2{gap:10px}
+  .zbtn{right:8px;bottom:8px;font-size:12.5px;padding:6px 9px}
+}
+/* /실사 사진 */
 /* 일별 청산 기록 */
 .history-table{max-width:760px;font-variant-numeric:tabular-nums}
 .history-table tbody th{white-space:nowrap}
@@ -386,17 +448,14 @@ footer p{margin:0 0 6px}
     <div class="cta">
       <a class="btn" href="#apply" data-i18n="cta.apply">사전 신청하기</a>
       <a class="link" href="#compare" data-i18n="cta.compare">이용 요금 보기</a>
-      <a class="link" href="#news" data-i18n="history.link">실제 청산 기록</a>
+      <a class="link" href="#returns" data-i18n="history.link">실제 청산 기록</a>
     </div>
   </div>
   <figure class="hero-fig">
-    <div class="shot">
-      <picture>
-        <source media="(max-width:700px)" srcset="img/hero_m.jpg">
-        <img src="img/hero.jpg" width="1600" height="900" alt="코인 전장 LIVE 방송의 전장 배경 그림" data-i18n-alt="hero.alt">
-      </picture>
+    <div class="shot photo">
+      <img class="dimg" data-dimg="hero" src="img/dash/hero_ko.webp" srcset="img/dash/hero_ko_m.webp 960w, img/dash/hero_ko.webp 1600w" sizes="(min-width:980px) 600px, 100vw" width="1600" height="900" alt="책상 위 태블릿·노트북·휴대폰에 띄운 코인 전장 알림 대시보드" data-i18n-alt="ph.hero.alt">
     </div>
-    <figcaption data-i18n="hero.cap">코인 전장 LIVE 방송 배경 그림</figcaption>
+    <figcaption data-i18n="ph.note">연출 사진입니다. 화면은 대시보드 예시이며 숫자는 설명용입니다.</figcaption>
   </figure>
 </section>
 
@@ -422,177 +481,42 @@ footer p{margin:0 0 6px}
 
     <h3 data-i18n="semi.dash.h">대시보드는 네 가지 중에서 골라 씁니다</h3>
     <div class="tabs" role="tablist" aria-label="대시보드 종류" data-i18n-aria="d.tabs">
-      <button type="button" class="tab" role="tab" id="tab1" aria-controls="view1" aria-selected="true" data-v="1"><span class="thumb" data-src="#view1 .scr .ui"></span><span class="tl" data-i18n="d.t1">전장형</span></button>
-      <button type="button" class="tab" role="tab" id="tab2" aria-controls="view2" aria-selected="false" tabindex="-1" data-v="2"><span class="thumb" data-src="#view2 .scr .ui"></span><span class="tl" data-i18n="d.t2">차트형</span></button>
-      <button type="button" class="tab" role="tab" id="tab3" aria-controls="view3" aria-selected="false" tabindex="-1" data-v="3"><span class="thumb" data-src="#view3 .scr .ui"></span><span class="tl" data-i18n="d.t3">관제판형</span></button>
-      <button type="button" class="tab" role="tab" id="tab4" aria-controls="view4" aria-selected="false" tabindex="-1" data-v="4"><span class="thumb" data-src="#view4 .scr .d4m"></span><span class="tl" data-i18n="d.t4">휴대폰형</span></button>
+      <button type="button" class="tab" role="tab" id="tab1" aria-controls="view1" aria-selected="true" data-v="1"><span class="thumb"><img class="dimg" data-dimg="battle" src="img/dash/battle_ko_m.webp" srcset="img/dash/battle_ko_m.webp 960w, img/dash/battle_ko.webp 1600w" sizes="260px" width="960" height="540" alt="" loading="lazy" decoding="async"></span><span class="tl" data-i18n="d.t1">전장형</span></button>
+      <button type="button" class="tab" role="tab" id="tab2" aria-controls="view2" aria-selected="false" tabindex="-1" data-v="2"><span class="thumb"><img class="dimg" data-dimg="chart" src="img/dash/chart_ko_m.webp" srcset="img/dash/chart_ko_m.webp 960w, img/dash/chart_ko.webp 1600w" sizes="260px" width="960" height="540" alt="" loading="lazy" decoding="async"></span><span class="tl" data-i18n="d.t2">차트형</span></button>
+      <button type="button" class="tab" role="tab" id="tab3" aria-controls="view3" aria-selected="false" tabindex="-1" data-v="3"><span class="thumb"><img class="dimg" data-dimg="control" src="img/dash/control_ko_m.webp" srcset="img/dash/control_ko_m.webp 960w, img/dash/control_ko.webp 1600w" sizes="260px" width="960" height="540" alt="" loading="lazy" decoding="async"></span><span class="tl" data-i18n="d.t3">관제판형</span></button>
+      <button type="button" class="tab" role="tab" id="tab4" aria-controls="view4" aria-selected="false" tabindex="-1" data-v="4"><span class="thumb"><img class="dimg" data-dimg="chat" src="img/dash/chat_ko_m.webp" srcset="img/dash/chat_ko_m.webp 960w, img/dash/chat_ko.webp 1600w" sizes="260px" width="960" height="540" alt="" loading="lazy" decoding="async"></span><span class="tl" data-i18n="d.t4">휴대폰형</span></button>
     </div>
     <div class="stage">
 
       <figure class="view" id="view1" role="tabpanel" aria-labelledby="tab1" data-v="1">
-        <div class="dev monitor" aria-hidden="true">
-          <div class="bezel"><div class="scr" data-w="1280">
-            <div class="ui d1" style="width:1280px;height:720px">
-              <img class="bg" src="img/hero.jpg" alt="">
-              <div class="shade"></div>
-              <svg class="lanes" viewBox="0 0 1280 720">
-                <polygon points="440,150 600,150 600,470 373,470" fill="rgba(126,162,255,.10)" stroke="rgba(255,255,255,.35)" stroke-dasharray="5 7"/>
-                <polygon points="680,150 840,150 901,470 680,470" fill="rgba(126,162,255,.10)" stroke="rgba(255,255,255,.35)" stroke-dasharray="5 7"/>
-                <g stroke-linecap="round">
-                  <line x1="436" y1="170" x2="600" y2="170" stroke="#E8C46A" stroke-width="11" opacity=".28"/><line x1="436" y1="170" x2="600" y2="170" stroke="#FFD978" stroke-width="2.5"/>
-                  <line x1="406" y1="313" x2="600" y2="313" stroke="#fff" stroke-width="11" opacity=".25"/><line x1="406" y1="313" x2="600" y2="313" stroke="#fff" stroke-width="2.5"/>
-                  <line x1="395" y1="363" x2="600" y2="363" stroke="#8FB0FF" stroke-width="2.5" stroke-dasharray="9 7"/>
-                  <line x1="373" y1="470" x2="600" y2="470" stroke="#FF6B6B" stroke-width="11" opacity=".28"/><line x1="373" y1="470" x2="600" y2="470" stroke="#FF8A8A" stroke-width="2.5"/>
-                  <line x1="680" y1="170" x2="844" y2="170" stroke="#E8C46A" stroke-width="11" opacity=".28"/><line x1="680" y1="170" x2="844" y2="170" stroke="#FFD978" stroke-width="2.5"/>
-                  <line x1="680" y1="339" x2="876" y2="339" stroke="#fff" stroke-width="11" opacity=".25"/><line x1="680" y1="339" x2="876" y2="339" stroke="#fff" stroke-width="2.5"/>
-                  <line x1="680" y1="390" x2="886" y2="390" stroke="#8FB0FF" stroke-width="2.5" stroke-dasharray="9 7"/>
-                  <line x1="680" y1="470" x2="901" y2="470" stroke="#FF6B6B" stroke-width="11" opacity=".28"/><line x1="680" y1="470" x2="901" y2="470" stroke="#FF8A8A" stroke-width="2.5"/>
-                </g>
-              </svg>
-              <img class="sp" src="img/slime_s.png" alt="" style="left:462px;top:222px;height:34px"><img class="sp" src="img/slime_s.png" alt="" style="left:518px;top:222px;height:34px">
-              <img class="sp" src="img/slime_s.png" alt="" style="left:440px;top:262px;height:40px"><img class="sp" src="img/slime_s.png" alt="" style="left:490px;top:262px;height:40px"><img class="sp" src="img/slime_s.png" alt="" style="left:540px;top:262px;height:40px">
-              <img class="sp" src="img/knight_s.png" alt="" style="left:418px;top:316px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:452px;top:316px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:486px;top:316px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:520px;top:316px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:554px;top:316px;height:46px">
-              <img class="sp" src="img/knight_s.png" alt="" style="left:430px;top:342px;height:52px"><img class="sp" src="img/knight_s.png" alt="" style="left:468px;top:342px;height:52px"><img class="sp" src="img/knight_s.png" alt="" style="left:506px;top:342px;height:52px"><img class="sp" src="img/knight_s.png" alt="" style="left:544px;top:342px;height:52px">
-              <img class="sp" src="img/slime_s.png" alt="" style="left:722px;top:248px;height:34px"><img class="sp" src="img/slime_s.png" alt="" style="left:778px;top:248px;height:34px">
-              <img class="sp" src="img/slime_s.png" alt="" style="left:700px;top:288px;height:40px"><img class="sp" src="img/slime_s.png" alt="" style="left:750px;top:288px;height:40px"><img class="sp" src="img/slime_s.png" alt="" style="left:800px;top:288px;height:40px">
-              <img class="sp" src="img/knight_s.png" alt="" style="left:692px;top:342px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:726px;top:342px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:760px;top:342px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:794px;top:342px;height:46px"><img class="sp" src="img/knight_s.png" alt="" style="left:828px;top:342px;height:46px">
-              <img class="sp" src="img/knight_s.png" alt="" style="left:702px;top:368px;height:52px"><img class="sp" src="img/knight_s.png" alt="" style="left:740px;top:368px;height:52px"><img class="sp" src="img/knight_s.png" alt="" style="left:778px;top:368px;height:52px"><img class="sp" src="img/knight_s.png" alt="" style="left:816px;top:368px;height:52px">
-              <span class="chip tp" style="right:854px;top:151px"><small data-i18n="d1.base">적 본진</small><span data-i18n="d1.tp">익절</span> 53,900</span>
-              <span class="chip now" style="right:884px;top:294px"><small data-i18n="d1.front">전선</small><span data-i18n="m.now">현재</span> 52,800</span>
-              <span class="chip in" style="right:895px;top:350px"><span data-i18n="d1.in">진입</span> 52,420</span>
-              <span class="chip sl" style="right:917px;top:451px"><small data-i18n="d1.wall">성벽</small><span data-i18n="d1.sl">손절</span> 51,600</span>
-              <span class="chip tp" style="left:854px;top:151px"><small data-i18n="d1.base">적 본진</small><span data-i18n="d1.tp">익절</span> 1,690.0</span>
-              <span class="chip now" style="left:886px;top:320px"><small data-i18n="d1.front">전선</small><span data-i18n="m.now">현재</span> 1,605.4</span>
-              <span class="chip in" style="left:896px;top:377px"><span data-i18n="d1.in">진입</span> 1,580.0</span>
-              <span class="chip sl" style="left:911px;top:451px"><small data-i18n="d1.wall">성벽</small><span data-i18n="d1.sl">손절</span> 1,540.0</span>
-              <div class="hud hud-l"><span class="live"></span><b data-i18n="m.app">코인 전장 알림판</b><small data-i18n="d1.mode">내 가격 알림</small></div>
-              <div class="hud hud-c"><span data-i18n="d.hit">설정 가격 도달</span><b>SOL 124.10</b></div>
-              <div class="hud hud-r"><span class="ok"></span><span data-i18n="d1.alert">알림 켬 · 중간 길이</span></div>
-              <div class="pnl pl"><h5 data-i18n="m.title2">내 가격표</h5>
-                <table><tr><th></th><th data-i18n="d1.in">진입</th><th data-i18n="d1.tp">익절</th><th data-i18n="d1.sl">손절</th></tr>
-                <tr><td>BTC</td><td class="i">52,420</td><td class="g">53,900</td><td class="r">51,600</td></tr>
-                <tr><td>ETH</td><td class="i">1,580</td><td class="g">1,690</td><td class="r">1,540</td></tr></table></div>
-              <div class="pnl pr"><h5 data-i18n="d2.recent">최근 알림</h5>
-                <ul><li><time>14:31</time><span data-i18n="d2.r1">SOL 설정가 도달</span></li><li><time>11:05</time><span data-i18n="d2.r2">BTC 진입가 도달</span></li><li><time>09:00</time><span data-i18n="d2.r3">ETH 설정가 도달</span></li></ul></div>
-              <div class="card" style="left:290px"><img src="img/gen_btc.png" alt=""><div><span class="nm">BTC</span><div class="px">52,800</div>
-                <div class="rows"><span><span data-i18n="m.c.left">진입까지</span><b class="i">−0.7%</b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="g">+2.1%</b></span><span><span data-i18n="d1.toSl">손절까지</span><b class="r">−2.3%</b></span></div></div></div>
-              <div class="card" style="left:660px"><img src="img/gen_eth.png" alt=""><div><span class="nm">ETH</span><div class="px">1,605.4</div>
-                <div class="rows"><span><span data-i18n="m.c.left">진입까지</span><b class="i">−1.6%</b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="g">+5.3%</b></span><span><span data-i18n="d1.toSl">손절까지</span><b class="r">−4.1%</b></span></div></div></div>
-            </div>
-            <span class="glare"></span>
-          </div></div>
-          <div class="neck"></div><div class="foot"></div>
+        <div class="photo">
+          <img class="dimg" data-dimg="battle" src="img/dash/battle_ko.webp" srcset="img/dash/battle_ko_m.webp 960w, img/dash/battle_ko.webp 1600w" sizes="(min-width:1140px) 1056px, 100vw" width="1600" height="900" alt="모니터에 띄운 전장형 대시보드" data-i18n-alt="ph.battle.alt" loading="lazy" decoding="async">
+          <button type="button" class="zbtn" data-zoom="battle"><span data-i18n="ph.zoom">화면 크게 보기</span></button>
         </div>
-        <div class="floor" aria-hidden="true"></div>
         <figcaption data-i18n="d.c1">전장형: 방송과 같은 실사풍 전장 위에 내 가격을 그립니다. 익절가는 적 본진, 손절가는 성벽, 현재가는 전선입니다.</figcaption>
       </figure>
 
       <figure class="view" id="view2" role="tabpanel" aria-labelledby="tab2" data-v="2" hidden>
-        <div class="dev laptop" aria-hidden="true">
-          <div class="lid"><span class="cam"></span><div class="scr" data-w="1280">
-            <div class="ui d2" style="width:1280px;height:800px">
-              <div class="d2top"><span class="lg"><i></i><span data-i18n="m.app">코인 전장 알림판</span></span>
-                <span class="ct on">BTC</span><span class="ct">ETH</span><span class="ct">XRP</span><span class="ct">SOL</span><span class="grow"></span>
-                <span class="tf on" data-i18n="d2.tf1">15분</span><span class="tf" data-i18n="d2.tf2">1시간</span><span class="tf" data-i18n="d2.tf3">4시간</span>
-                <span class="bell"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.4-2h-4.8A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.8V3.5a1.5 1.5 0 0 0-3 0v.7A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg><em>3</em></span></div>
-              <div class="d2main">
-                <div class="d2head"><b>BTC</b><span data-i18n="d2.perp">USDT 무기한</span><strong>52,800</strong><em class="dn">−0.47%</em></div>
-                <div class="d2plot">
-                  <svg viewBox="0 0 880 650" data-chart></svg>
-                  <span class="lvl g" style="top:30px"><span data-i18n="m.tp">내 익절</span> 53,900</span>
-                  <span class="lvl n" style="top:255px">52,800</span>
-                  <span class="lvl i" style="top:332px"><span data-i18n="m.in">내 진입</span> 52,420</span>
-                  <span class="lvl r" style="top:500px"><span data-i18n="m.sl">내 손절</span> 51,600</span>
-                  <span class="mk2" style="left:607px;top:350px">11:05 <span data-i18n="d2.mark">알림</span></span>
-                </div>
-              </div>
-              <div class="d2side">
-                <section><h5 data-i18n="d2.set">내 설정</h5>
-                  <div class="kv"><span data-i18n="m.tp">내 익절</span><b class="g">53,900</b></div>
-                  <div class="kv"><span data-i18n="m.in">내 진입</span><b class="i">52,420</b></div>
-                  <div class="kv"><span data-i18n="m.sl">내 손절</span><b class="r">51,600</b></div>
-                  <span class="btnlike" data-i18n="m.edit">가격 고치기</span></section>
-                <section><h5 data-i18n="m.len">알림 길이</h5><div class="seg"><span data-i18n="a.s">짧게</span><span class="on" data-i18n="a.m">중간</span><span data-i18n="a.l">길게</span></div></section>
-                <section><h5 data-i18n="d2.where">알림 받는 곳</h5>
-                  <div class="tg2"><span data-i18n="d2.tg">텔레그램</span><i class="sw"></i></div>
-                  <div class="tg2"><span data-i18n="d2.dash">대시보드</span><i class="sw"></i></div></section>
-                <section><h5 data-i18n="d2.recent">최근 알림</h5>
-                  <ul class="rl"><li><time>14:31</time><span data-i18n="d2.r1">SOL 설정가 도달</span></li><li><time>11:05</time><span data-i18n="d2.r2">BTC 진입가 도달</span></li><li><time>09:00</time><span data-i18n="d2.r3">ETH 설정가 도달</span></li></ul></section>
-              </div>
-            </div>
-            <span class="glare"></span>
-          </div></div>
-          <div class="base"></div>
+        <div class="photo">
+          <img class="dimg" data-dimg="chart" src="img/dash/chart_ko.webp" srcset="img/dash/chart_ko_m.webp 960w, img/dash/chart_ko.webp 1600w" sizes="(min-width:1140px) 1056px, 100vw" width="1600" height="900" alt="노트북에 띄운 차트형 대시보드" data-i18n-alt="ph.chart.alt" loading="lazy" decoding="async">
+          <button type="button" class="zbtn" data-zoom="chart"><span data-i18n="ph.zoom">화면 크게 보기</span></button>
         </div>
-        <div class="floor" aria-hidden="true"></div>
         <figcaption data-i18n="d.c2">차트형: 캔들 차트에 내 진입·익절·손절 선을 긋고, 가격이 닿은 자리에 알림 표시를 남깁니다.</figcaption>
       </figure>
 
       <figure class="view" id="view3" role="tabpanel" aria-labelledby="tab3" data-v="3" hidden>
-        <div class="dev tablet" aria-hidden="true">
-          <div class="scr" data-w="1180">
-            <div class="ui d3" style="width:1180px;height:820px">
-              <div class="d3top"><b data-i18n="d3.title">관제판</b><span class="pill" data-i18n="d3.coins">코인 6개</span><span class="grow"></span>
-                <span class="cnt"><i class="c-wait"></i><span data-i18n="d3.wait">대기</span> 4</span>
-                <span class="cnt"><i class="c-near"></i><span data-i18n="d3.near">진입가 근접</span> 1</span>
-                <span class="cnt"><i class="c-hit"></i><span data-i18n="d3.hit">진입가 도달</span> 1</span>
-                <time>14:32</time></div>
-              <div class="d3grid">
-                <div class="cc near" data-c="BTC" data-p="52800" data-in="52420" data-tp="53900" data-sl="51600" data-d="0" data-seed="11"><div class="ch"><img src="img/gen_btc.png" alt=""><div><b>BTC</b><strong>52,800</strong></div><span class="st" data-i18n="d3.near">진입가 근접</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
-                <div class="cc" data-c="ETH" data-p="1605.4" data-in="1580" data-tp="1690" data-sl="1540" data-d="1" data-seed="23"><div class="ch"><img src="img/gen_eth.png" alt=""><div><b>ETH</b><strong>1,605.4</strong></div><span class="st" data-i18n="d3.wait">대기</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
-                <div class="cc" data-c="XRP" data-p="0.8584" data-in="0.84" data-tp="0.91" data-sl="0.81" data-d="4" data-seed="37"><div class="ch"><img src="img/gen_xrp.png" alt=""><div><b>XRP</b><strong>0.8584</strong></div><span class="st" data-i18n="d3.wait">대기</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
-                <div class="cc hit" data-c="SOL" data-p="124.10" data-in="124" data-tp="136" data-sl="119.5" data-d="2" data-seed="41"><div class="ch"><img src="img/gen_sol.png" alt=""><div><b>SOL</b><strong>124.10</strong></div><span class="st" data-i18n="d3.hit">진입가 도달</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
-                <div class="cc" data-c="DOGE" data-p="0.1742" data-in="0.168" data-tp="0.185" data-sl="0.161" data-d="4" data-seed="53"><div class="ch"><img src="img/gen_doge.png" alt=""><div><b>DOGE</b><strong>0.1742</strong></div><span class="st" data-i18n="d3.wait">대기</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
-                <div class="cc" data-c="BNB" data-p="612.3" data-in="600" data-tp="640" data-sl="588" data-d="1" data-seed="67"><div class="ch"><img src="img/gen_bnb.png" alt=""><div><b>BNB</b><strong>612.3</strong></div><span class="st" data-i18n="d3.wait">대기</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
-              </div>
-              <div class="d3foot"><span data-i18n="d.watch">내 설정 가격 감시 중</span><span data-i18n="d3.today">오늘 받은 알림 7건</span></div>
-            </div>
-            <span class="glare"></span>
-          </div>
+        <div class="photo">
+          <img class="dimg" data-dimg="control" src="img/dash/control_ko.webp" srcset="img/dash/control_ko_m.webp 960w, img/dash/control_ko.webp 1600w" sizes="(min-width:1140px) 1056px, 100vw" width="1600" height="900" alt="태블릿에 띄운 관제판형 대시보드" data-i18n-alt="ph.control.alt" loading="lazy" decoding="async">
+          <button type="button" class="zbtn" data-zoom="control"><span data-i18n="ph.zoom">화면 크게 보기</span></button>
         </div>
-        <div class="floor" aria-hidden="true"></div>
         <figcaption data-i18n="d.c3">관제판형: 코인 여러 개를 한 화면에서 봅니다. 가격이 내 진입가에 가까워지면 카드 테두리 색이 바뀝니다.</figcaption>
       </figure>
 
       <figure class="view" id="view4" role="tabpanel" aria-labelledby="tab4" data-v="4" hidden>
-        <div class="phones" aria-hidden="true">
-          <div class="dev phone2"><span class="island"></span><div class="scr" data-w="390">
-            <div class="ui d4c" style="width:390px;height:844px">
-              <div class="sbar"><span>11:05</span><svg viewBox="0 0 68 12" width="68" height="12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><path d="M23 4.6a10 10 0 0 1 13 0l-1.7 1.8a7.5 7.5 0 0 0-9.6 0zM26.5 8a5 5 0 0 1 6 0l-3 3.2z"/><rect x="43" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="45" y="3" width="14" height="6" rx="1.5"/><rect x="65" y="4" width="2" height="4" rx="1"/></svg></div>
-              <div class="tgh"><span class="bk">‹</span><span class="av"></span><div><b data-i18n="a.bot">코인 전장 알림</b><small data-i18n="d4.bot">봇</small></div></div>
-              <div class="chat">
-                <span class="day" data-i18n="d4.today">오늘</span>
-                <div class="bb"><em data-i18n="a.s">짧게</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.s.b">BTC 진입가 52,420 도달</span><time>11:05</time></p></div>
-                <div class="bb"><em data-i18n="a.m">중간</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.m.b">BTC 내 진입가 52,420 도달<br>현재 52,431<br>익절 53,900까지 +2.8%<br>손절 51,600까지 −1.6%</span><time>11:05</time></p></div>
-                <div class="bb"><em data-i18n="a.l">길게</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.l.b">BTC 내 진입가 52,420 도달<br>현재 52,431<br>익절 53,900까지 +2.8%<br>손절 51,600까지 −1.6%</span><span class="ob" data-i18n="a.open">대시보드 열기</span><time>11:05</time></p></div>
-              </div>
-              <div class="tgin"><span class="menu" data-i18n="a.open">대시보드 열기</span><span class="field" data-i18n="d4.msg">메시지</span></div>
-            </div>
-            <span class="glare"></span>
-          </div></div>
-          <div class="dev phone2"><span class="island"></span><div class="scr" data-w="390">
-            <div class="ui d4m" style="width:390px;height:844px">
-              <div class="sbar"><span>14:32</span><svg viewBox="0 0 68 12" width="68" height="12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><path d="M23 4.6a10 10 0 0 1 13 0l-1.7 1.8a7.5 7.5 0 0 0-9.6 0zM26.5 8a5 5 0 0 1 6 0l-3 3.2z"/><rect x="43" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="45" y="3" width="14" height="6" rx="1.5"/><rect x="65" y="4" width="2" height="4" rx="1"/></svg></div>
-              <div class="mah"><span data-i18n="d4.close">닫기</span><b data-i18n="m.app">코인 전장 알림판</b><span>···</span></div>
-              <div class="mab">
-                <div class="mc big"><div class="ban"><img src="img/gen_btc.png" alt=""></div>
-                  <div class="bt2"><b>BTC</b><strong>52,800</strong></div>
-                  <div class="rg"><span class="fill" style="left:35.7%;width:16.5%"></span>
-                    <i class="sl dn" style="left:0"><em>51,600</em></i>
-                    <i class="in up" style="left:35.7%"><em><span data-i18n="m.in">내 진입</span> 52,420</em></i>
-                    <i class="dn" style="left:52.2%"><em data-i18n="m.now">현재</em></i>
-                    <i class="tp dn" style="left:100%"><em>53,900</em></i></div></div>
-                <div class="mc row"><img src="img/gen_eth.png" alt=""><b>ETH</b><span class="px">1,605.4</span><span class="d"><span data-i18n="m.c.left">진입까지</span> −1.6%</span></div>
-                <div class="mc row"><img src="img/gen_xrp.png" alt=""><b>XRP</b><span class="px">0.8584</span><span class="d"><span data-i18n="m.c.left">진입까지</span> −2.1%</span></div>
-                <div class="mc row hit"><img src="img/gen_sol.png" alt=""><b>SOL</b><span class="px">124.10</span><span class="d" data-i18n="d3.hit">진입가 도달</span></div>
-                <div class="mc"><div class="prow2"><span data-i18n="m.len">알림 길이</span><div class="seg"><span data-i18n="a.s">짧게</span><span class="on" data-i18n="a.m">중간</span><span data-i18n="a.l">길게</span></div></div>
-                  <span class="btnlike" data-i18n="m.edit">가격 고치기</span></div>
-              </div>
-            </div>
-            <span class="glare"></span>
-          </div></div>
+        <div class="photos2">
+          <div class="photo"><img class="dimg" data-dimg="chat" src="img/dash/chat_ko.webp" srcset="img/dash/chat_ko_m.webp 960w, img/dash/chat_ko.webp 1600w" sizes="(min-width:1140px) 520px, 50vw" width="1600" height="900" alt="휴대폰 텔레그램으로 받은 가격 알림" data-i18n-alt="ph.chat.alt" loading="lazy" decoding="async"><button type="button" class="zbtn" data-zoom="chat"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div>
+          <div class="photo"><img class="dimg" data-dimg="mini" src="img/dash/mini_ko.webp" srcset="img/dash/mini_ko_m.webp 960w, img/dash/mini_ko.webp 1600w" sizes="(min-width:1140px) 520px, 50vw" width="1600" height="900" alt="휴대폰에서 연 알림판" data-i18n-alt="ph.mini.alt" loading="lazy" decoding="async"><button type="button" class="zbtn" data-zoom="mini"><span data-i18n="ph.zoom">화면 크게 보기</span></button></div>
         </div>
-        <div class="floor" aria-hidden="true"></div>
         <figcaption data-i18n="d.c4">휴대폰형: 텔레그램으로 알림을 받고(길이는 짧게·중간·길게), 같은 대화방 버튼으로 대시보드를 엽니다.</figcaption>
       </figure>
     </div>
@@ -605,6 +529,32 @@ footer p{margin:0 0 6px}
     <h2 data-i18n="news.h">운영자 체결 소식</h2>
     <p class="sub" data-i18n="news.p">가입할 때 BTC·ETH·XRP·SOL·DOGE·BNB 중 1종을 고릅니다. 한국시간 매시 5분부터 직전 한 시간에 운영자가 해당 코인 포지션을 전량 청산한 건수를 텔레그램으로 보냅니다. 예를 들어 14:00~14:59에 확인된 청산은 15:05부터 발송합니다. 청산이 없는 시간에는 소식을 보내지 않습니다. 내가 설정한 가격 알림은 이 시간표와 별개입니다.</p>
     <p class="fine" data-i18n="news.game">후원으로 원군을 보내거나 모의 원정대에 참여할 수 있습니다. 자동청산이 연결된 방송에서 후원 메시지에 ‘BTC 익절’ 또는 ‘BTC 손절’처럼 종목과 미션을 적으세요. 해당 종목 평가이익 또는 평가손실 절댓값의 3배(최소 5만원, 천원 단위 올림)가 모이면 운영자 실계좌의 해당 포지션만 전량 시장가 청산을 요청합니다. 화면에는 후원액과 거래소가 확인한 체결 손익이 따로 표시됩니다. 거래손익은 운영자에게 귀속됩니다.</p>
+<!-- 일별 수익률 그래프 -->
+    <div class="ret" id="returns">
+      <h3 id="retTitle" data-i18n="ret.h">실제 일별 수익률</h3>
+      <p class="sub" data-i18n="ret.p">운영자 실계좌의 거래소 손익 내역(실현손익·수수료·펀딩비)으로 날마다 계산했습니다. 입금한 돈은 수익에서 빼고, 손실 난 날도 빠짐없이 그렸습니다.</p>
+      <figure class="ret-fig">
+        <div class="ret-head">
+          <div class="ret-total"><span class="lab" data-i18n="ret.cum">누적 수익률</span><strong id="retCum">–</strong></div>
+          <p class="ret-sum" id="retSum"></p>
+        </div>
+        <div class="ret-chart" id="retChart" tabindex="0" role="img"></div>
+        <div class="ret-tip" id="retTip" hidden></div>
+      </figure>
+      <p class="fine ret-note"><span data-i18n="ret.note">누적 수익률은 날마다의 수익률을 이어 곱한 값이라 입금 효과가 빠져 있고, 아직 청산하지 않은 평가손익은 넣지 않았습니다. 방송 화면의 수익률은 평가손익을 포함하고 계산 방식도 달라 이 숫자와 다를 수 있습니다. 과거 기록은 앞으로의 수익을 보장하지 않습니다.</span> <span id="retAsof"></span></p>
+      <details class="ret-table">
+        <summary data-i18n="ret.tbl">일별 숫자 표로 보기</summary>
+        <table class="fee">
+          <thead><tr><th scope="col" data-i18n="ret.th.d">날짜 (KST)</th><th scope="col" data-i18n="ret.th.r">일 수익률</th><th scope="col" data-i18n="ret.th.c">누적</th><th scope="col" data-i18n="ret.th.k">코인별 기여 (%p)</th></tr></thead>
+          <tbody id="retRows"></tbody>
+        </table>
+        <p class="fine" data-i18n="ret.kn">코인별 기여는 그날 시작 잔고 대비 그 코인에서 난 손익입니다.</p>
+      </details>
+      <!-- BEGIN DAILY RETURNS -->
+    <script type="application/json" id="retData">{"asof":"2026-12-05 18:31","partial":true,"method":"time-weighted, realized (P&L+fees+funding), deposits excluded","days":[{"d":"2026-11-17","r":-0.19,"c":-0.19,"k":{"BTC":-0.04,"ETH":-0.02,"XRP":-0.03,"SOL":-0.07,"DOGE":-0.02}},{"d":"2026-11-18","r":-0.02,"c":-0.21,"k":{"BTC":0.01,"SOL":-0.03}},{"d":"2026-11-19","r":-0.36,"c":-0.57,"k":{"BTC":2.29,"ETH":-1.12,"XRP":-0.21,"SOL":-1.14,"DOGE":-0.24,"BNB":0.06}},{"d":"2026-11-20","r":-0.13,"c":-0.7,"k":{"BTC":-0.01,"ETH":-0.13,"XRP":0.01,"SOL":0.01}},{"d":"2026-11-21","r":-4.3,"c":-4.97,"k":{"BTC":-0.02,"ETH":-2.12,"SOL":-0.05,"DOGE":-2.09,"BNB":-0.02}},{"d":"2026-11-22","r":1.58,"c":-3.47,"k":{"BTC":-0.01,"ETH":-0.02,"XRP":1.27,"SOL":-0.02,"DOGE":-0.01,"BNB":0.37}},{"d":"2026-11-23","r":0.74,"c":-2.76,"k":{"BTC":0.22,"ETH":-0.01,"XRP":0.42,"SOL":0.26,"DOGE":-0.01,"BNB":-0.15}},{"d":"2026-11-24","r":-0.23,"c":-2.98,"k":{"BTC":-0.03,"ETH":-0.02,"XRP":-0.05,"SOL":-0.1,"DOGE":-0.01,"BNB":-0.02}},{"d":"2026-11-25","r":-0.22,"c":-3.19,"k":{"BTC":0.02,"ETH":-0.18,"SOL":-0.01,"DOGE":-0.17,"BNB":0.12}},{"d":"2026-11-26","r":0.03,"c":-3.17,"k":{"BTC":0.01,"ETH":-0.01,"XRP":0.02,"SOL":0.01}},{"d":"2026-11-27","r":-1.86,"c":-4.96,"k":{"BTC":-1.02,"ETH":-0.01,"XRP":0.03,"SOL":-1.19,"DOGE":0.34}},{"d":"2026-11-28","r":-0.36,"c":-5.3,"k":{"BTC":0.26,"ETH":-0.01,"XRP":-0.23,"SOL":-0.51,"DOGE":0.3,"BNB":-0.17}},{"d":"2026-11-29","r":-1.2,"c":-6.44,"k":{"BTC":-0.04,"ETH":-1.42,"XRP":0.2,"SOL":0.09,"DOGE":-0.02,"BNB":-0.01}},{"d":"2026-11-30","r":-0.41,"c":-6.82,"k":{"BTC":0.04,"ETH":-0.11,"XRP":-0.01,"DOGE":-0.32,"BNB":-0.01}},{"d":"2026-12-01","r":-0.27,"c":-7.07,"k":{"BTC":-0.01,"ETH":-0.01,"XRP":0.01,"SOL":-0.12,"DOGE":-0.13,"BNB":-0.01}},{"d":"2026-12-02","r":-3.29,"c":-10.12,"k":{"BTC":-1.32,"XRP":-0.19,"SOL":-0.14,"DOGE":-0.01,"BNB":-1.63}},{"d":"2026-12-03","r":22.4,"c":10.01,"k":{"BTC":17.55,"ETH":-0.86,"XRP":3.9,"SOL":0.23,"DOGE":1.65,"BNB":-0.06}},{"d":"2026-12-04","r":0.31,"c":10.35,"k":{"BTC":-0.09,"ETH":-0.16,"XRP":0.68,"SOL":-0.04,"DOGE":-0.02,"BNB":-0.07}},{"d":"2026-12-05","r":84.23,"c":103.31,"k":{"BTC":56.1,"ETH":-1.61,"XRP":0.81,"SOL":6.99,"DOGE":4.11,"BNB":17.85}}]}</script>
+      <!-- END DAILY RETURNS -->
+    </div>
+<!-- /일별 수익률 그래프 -->
     <h3 id="historyTitle" data-i18n="history.h">실제 일별 청산 기록</h3>
     <p class="sub" data-i18n="history.p">최근 30일 중 운영자 계좌에서 전량 청산이 확인된 날짜만 표시합니다. 코인별 확인 건수를 한국시간으로 집계했습니다.</p>
     <table class="fee history-table" aria-labelledby="historyTitle">
@@ -673,6 +623,10 @@ footer p{margin:0 0 6px}
 </section>
 </main>
 
+<dialog class="zoom" id="zoomDlg">
+  <form method="dialog"><button class="zx" type="submit"><span data-i18n="ph.close">닫기</span></button></form>
+  <img alt="">
+</dialog>
 <footer>
   <div class="wrap">
     <p data-i18n="ft.1">코인 전장 LIVE 운영: AutoFutures (1인 개발)</p>
@@ -778,6 +732,34 @@ tabs.forEach(function(t, i){
 });
 var T = {
 en:{
+ "ph.note":"Staged photo. The screens are dashboard examples and the numbers are for illustration.",
+ "ph.zoom":"View screen full size",
+ "ph.close":"Close",
+ "ph.hero.alt":"Crypto Battle alert dashboards on a tablet, laptop and phone on a desk",
+ "ph.battle.alt":"Battlefield dashboard on a monitor",
+ "ph.chart.alt":"Chart dashboard on a laptop",
+ "ph.control.alt":"Control-room dashboard on a tablet",
+ "ph.chat.alt":"Price alerts received in Telegram on a phone",
+ "ph.mini.alt":"Alert board opened on a phone",
+ "ret.h":"Daily returns from the live account",
+ "ret.p":"Calculated every day from the exchange’s income history for the operator’s live account (realized P&L, fees and funding). Deposits are not counted as profit, and every losing day is shown.",
+ "ret.cum":"Cumulative return",
+ "ret.bars":"Daily return",
+ "ret.note":"The cumulative return chains the daily returns together, so deposits don’t inflate it, and it leaves out unrealized P&L on open positions. The return shown on the stream includes unrealized P&L and uses a different method, so it can differ from this figure. Past results do not guarantee future returns.",
+ "ret.tbl":"Show the daily numbers as a table",
+ "ret.th.d":"Date (KST)",
+ "ret.th.r":"Daily return",
+ "ret.th.c":"Cumulative",
+ "ret.th.k":"By coin (pp)",
+ "ret.kn":"Per-coin figures are that coin’s P&L as a share of the day’s starting balance.",
+ "ret.sum":"Over {n} days from {a} to {b}: {up} up days and {down} down days. Best day {best}, worst day {worst}.",
+ "ret.asof":"As of {t}.",
+ "ret.partial":"still counting",
+ "ret.low":"Low",
+ "ret.k":"By coin",
+ "ret.pp":" pp",
+ "ret.closes":"{n} full closes confirmed",
+ "ret.aria":"Line chart of cumulative return and bar chart of daily returns. From {a} to {b}, cumulative {c}. {up} up days, {down} down days. The numbers are also in the table below.",
  "contact.telegramStatus":"Tap Start in Telegram and send your question. The operator will reply in the same chat.",
  "contact.h":"Contact",
  "contact.telegram":"Telegram 1-to-1 support",
@@ -892,6 +874,34 @@ en:{
  "ap.subject":"[Crypto Battle LIVE] Pre-registration"
 },
 ja:{
+ "ph.note":"イメージ写真です。画面はダッシュボードの例で、数値は説明用です。",
+ "ph.zoom":"画面を拡大",
+ "ph.close":"閉じる",
+ "ph.hero.alt":"机の上のタブレット・ノートPC・スマホに表示したCrypto Battleの通知ダッシュボード",
+ "ph.battle.alt":"モニターに表示した戦場型ダッシュボード",
+ "ph.chart.alt":"ノートPCに表示したチャート型ダッシュボード",
+ "ph.control.alt":"タブレットに表示した管制盤型ダッシュボード",
+ "ph.chat.alt":"スマホのTelegramで受け取った価格通知",
+ "ph.mini.alt":"スマホで開いた通知ボード",
+ "ret.h":"実口座の日別収益率",
+ "ret.p":"運営者の実口座について、取引所の損益履歴（実現損益・手数料・資金調達料）から毎日計算しています。入金は収益に含めず、損失が出た日もすべて表示しています。",
+ "ret.cum":"累積収益率",
+ "ret.bars":"日次収益率",
+ "ret.note":"累積収益率は日次収益率をつなげて掛け合わせた値のため入金の影響を含まず、未決済ポジションの評価損益も含みません。配信画面の収益率は評価損益を含み計算方法も異なるため、この数値と異なる場合があります。過去の実績は将来の収益を保証しません。",
+ "ret.tbl":"日別の数値を表で見る",
+ "ret.th.d":"日付（韓国時間）",
+ "ret.th.r":"日次収益率",
+ "ret.th.c":"累積",
+ "ret.th.k":"銘柄別の寄与（%pt）",
+ "ret.kn":"銘柄別の寄与は、その日の開始残高に対するその銘柄の損益です。",
+ "ret.sum":"{a}から{b}までの{n}日間で、利益が出た日は{up}日、損失が出た日は{down}日です。最も良かった日は{best}、最も悪かった日は{worst}。",
+ "ret.asof":"{t}時点。",
+ "ret.partial":"集計中",
+ "ret.low":"最低",
+ "ret.k":"銘柄別の寄与",
+ "ret.pp":"%pt",
+ "ret.closes":"全決済確認 {n}件",
+ "ret.aria":"累積収益率の折れ線グラフと日次収益率の棒グラフ。{a}から{b}までの累積は{c}。利益の日{up}日、損失の日{down}日。数値は下の表でも確認できます。",
  "contact.telegramStatus":"Telegramで「開始」を押し、お問い合わせ内容をお送りください。運営者が同じチャットで返信します。",
  "contact.h":"お問い合わせ",
  "contact.telegram":"Telegramで個別に問い合わせる",
@@ -1006,6 +1016,34 @@ ja:{
  "ap.subject":"[Crypto Battle LIVE] 事前登録"
 },
 zh:{
+ "ph.note":"示意照片。屏幕为仪表盘示例，数字仅作说明。",
+ "ph.zoom":"放大查看屏幕",
+ "ph.close":"关闭",
+ "ph.hero.alt":"桌上平板、笔记本和手机上显示的 Crypto Battle 提醒仪表盘",
+ "ph.battle.alt":"显示器上的战场型仪表盘",
+ "ph.chart.alt":"笔记本上的图表型仪表盘",
+ "ph.control.alt":"平板上的监控板型仪表盘",
+ "ph.chat.alt":"手机 Telegram 收到的价格提醒",
+ "ph.mini.alt":"手机上打开的提醒面板",
+ "ret.h":"实盘账户每日收益率",
+ "ret.p":"根据交易所对运营者实盘账户的收益记录（已实现盈亏、手续费、资金费）逐日计算。入金不计为收益，亏损的日子也全部显示。",
+ "ret.cum":"累计收益率",
+ "ret.bars":"每日收益率",
+ "ret.note":"累计收益率由每日收益率连乘得出，因此不受入金影响，也不含未平仓的浮动盈亏。直播画面上的收益率包含浮动盈亏且计算方法不同，可能与此数字不一致。过往记录不代表未来收益。",
+ "ret.tbl":"以表格查看每日数据",
+ "ret.th.d":"日期（韩国时间）",
+ "ret.th.r":"每日收益率",
+ "ret.th.c":"累计",
+ "ret.th.k":"各币种贡献（百分点）",
+ "ret.kn":"各币种贡献＝该币种当日盈亏占当日起始余额的比例。",
+ "ret.sum":"{a}至{b}共{n}天：盈利{up}天，亏损{down}天。最好的一天{best}，最差的一天{worst}。",
+ "ret.asof":"截至{t}。",
+ "ret.partial":"统计中",
+ "ret.low":"最低",
+ "ret.k":"各币种贡献",
+ "ret.pp":"pp",
+ "ret.closes":"确认全部平仓 {n} 笔",
+ "ret.aria":"累计收益率折线图和每日收益率柱状图。{a}至{b}累计{c}。盈利{up}天，亏损{down}天。数字也可在下方表格中查看。",
  "contact.telegramStatus":"在 Telegram 中点击“开始”，然后发送您的问题。运营者会在同一对话中回复。",
  "contact.h":"联系我们",
  "contact.telegram":"Telegram 一对一咨询",
@@ -1159,6 +1197,235 @@ applyForm.addEventListener("submit", function(event){
   window.location.href = applyForm.action;
 });
 
+/* ===== 실사 사진 ===== */
+function swapDashImages(){
+  document.querySelectorAll("img.dimg").forEach(function(im){
+    var b = "img/dash/" + im.getAttribute("data-dimg") + "_" + cur;
+    var set = b + "_m.webp 960w, " + b + ".webp 1600w";
+    if (im.getAttribute("srcset") !== set){ im.setAttribute("srcset", set); im.setAttribute("src", b + ".webp"); }
+  });
+}
+(function(){
+  var dlg = document.getElementById("zoomDlg"); if (!dlg || !dlg.showModal) { document.querySelectorAll(".zbtn").forEach(function(b){ b.hidden = true; }); return; }
+  var big = dlg.querySelector("img");
+  document.querySelectorAll(".zbtn").forEach(function(b){
+    b.addEventListener("click", function(){
+      var k = b.getAttribute("data-zoom"), ph = b.parentNode.querySelector("img");
+      big.src = "img/dash/screen_" + k + "_" + cur + ".webp";
+      big.alt = ph ? ph.alt : "";
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener("click", function(e){ if (e.target === dlg) dlg.close(); });
+})();
+/* ===== /실사 사진 ===== */
+/* ===== 일별 수익률 그래프 ===== */
+KO["ret.bars"] = "일 수익률";
+KO["ret.sum"] = "{a}부터 {b}까지 {n}일 동안 수익 난 날 {up}일, 손실 난 날 {down}일입니다. 가장 좋았던 날 {best}, 가장 나빴던 날 {worst}.";
+KO["ret.asof"] = "{t} 기준.";
+KO["ret.partial"] = "집계 중";
+KO["ret.low"] = "최저";
+KO["ret.k"] = "코인별 기여";
+KO["ret.pp"] = "%p";
+KO["ret.closes"] = "전량 청산 확인 {n}건";
+KO["ret.aria"] = "누적 수익률 꺾은선과 일 수익률 막대 그래프. {a}부터 {b}까지 누적 {c}. 수익 난 날 {up}일, 손실 난 날 {down}일. 숫자는 아래 표로도 볼 수 있습니다.";
+var renderReturns = (function(){
+  var box = document.getElementById("retChart"), raw = document.getElementById("retData");
+  var none = function(){};
+  if (!box || !raw) return none;
+  var D; try { D = JSON.parse(raw.textContent); } catch(e) { return none; }
+  if (!D || !D.days || !D.days.length) { var r0 = document.getElementById("returns"); if (r0) r0.hidden = true; return none; }
+  var days = D.days, n = days.length, last = days[n - 1];
+  var fig = box.parentNode, tip = document.getElementById("retTip"), sel = -1, G = null;
+  var LOC = {ko:"ko-KR", en:"en-US", ja:"ja-JP", zh:"zh-CN"};
+  var UP = "#1B8A5A", DN = "#C8202A", NAVY = "#1F2C6B", GRID = "#E6E9EE", ZERO = "#AEB4BF", MUTED = "#687080", INK = "#15181E";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  /* 같은 날 전량 청산 확인 건수: 아래 '일별 청산 기록' 표에서 읽는다 */
+  var closes = {};
+  document.querySelectorAll(".history-table tbody tr").forEach(function(tr){
+    var tm = tr.querySelector("time"), td = tr.lastElementChild;
+    if (tm && td) closes[tm.getAttribute("datetime")] = parseInt(td.textContent, 10) || 0;
+  });
+  var best = 0, worst = 0, low = 0, up = 0, down = 0;
+  days.forEach(function(d, i){
+    if (d.r > days[best].r) best = i;
+    if (d.r < days[worst].r) worst = i;
+    if (d.c < days[low].c) low = i;
+    if (d.r > 0) up++; else if (d.r < 0) down++;
+  });
+  function fill(s, o){ return String(s).replace(/\{(\w+)\}/g, function(m, k){ return o[k] != null ? o[k] : m; }); }
+  function pct(v, dg){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dg) + "%"; }
+  function pp(v){ return (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1) + t("ret.pp"); }
+  function utc(s){ var p = s.split("-"); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); }
+  function md(s){ var p = s.split("-"); return (+p[1]) + "/" + (+p[2]); }
+  function fmtDate(s, wd){
+    var o = {timeZone:"UTC", month:"long", day:"numeric"}; if (wd) o.weekday = "short";
+    try { return new Intl.DateTimeFormat(LOC[cur] || "ko-KR", o).format(utc(s)); } catch(e) { return s; }
+  }
+  function node(tag, at, txt){
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in at) e.setAttribute(k, at[k]);
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+  function axis(lo, hi, want){
+    var span = hi - lo || 1, steps = [0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000], st = steps[steps.length - 1];
+    for (var i = 0; i < steps.length; i++) if (span / steps[i] <= want) { st = steps[i]; break; }
+    var a = Math.floor(lo / st) * st, b = Math.ceil(hi / st) * st, ticks = [];
+    for (var v = a; v <= b + 1e-9; v += st) ticks.push(Math.round(v * 1e6) / 1e6);
+    return {lo:a, hi:b, ticks:ticks};
+  }
+  function bar(x, w, y0, y1){
+    /* 기준선 쪽은 각지고, 값 끝만 4px 둥글게 */
+    var h = Math.abs(y1 - y0), r = Math.min(4, w / 2, h), l = x - w / 2, rr = x + w / 2;
+    if (y1 <= y0) return "M" + l + " " + y0 + "V" + (y1 + r) + "Q" + l + " " + y1 + " " + (l + r) + " " + y1 + "H" + (rr - r) + "Q" + rr + " " + y1 + " " + rr + " " + (y1 + r) + "V" + y0 + "Z";
+    return "M" + l + " " + y0 + "V" + (y1 - r) + "Q" + l + " " + y1 + " " + (l + r) + " " + y1 + "H" + (rr - r) + "Q" + rr + " " + y1 + " " + rr + " " + (y1 - r) + "V" + y0 + "Z";
+  }
+  function draw(){
+    var W = Math.round(box.clientWidth); if (!W) return;
+    var mob = W < 560, padL = mob ? 52 : 58, padR = mob ? 10 : 16, top = 30, hA = mob ? 176 : 236, gap = 50, hB = mob ? 128 : 156, axisH = 30;
+    var H = top + hA + gap + hB + axisH, pw = W - padL - padR, slot = pw / n, tB = top + hA + gap;
+    function X(i){ return padL + slot * (i + 0.5); }
+    var cs = days.map(function(d){ return d.c; }), rs = days.map(function(d){ return d.r; });
+    var A = axis(Math.min(0, Math.min.apply(null, cs)), Math.max(0, Math.max.apply(null, cs)), mob ? 4 : 5);
+    var B = axis(Math.min(0, Math.min.apply(null, rs)), Math.max(0, Math.max.apply(null, rs)), mob ? 3 : 4);
+    function YA(v){ return top + (A.hi - v) / (A.hi - A.lo) * hA; }
+    function YB(v){ return tB + (B.hi - v) / (B.hi - B.lo) * hB; }
+    var svg = node("svg", {viewBox:"0 0 " + W + " " + H, width:W, height:H, "aria-hidden":"true", focusable:"false"});
+    function grid(ax, Y){
+      ax.ticks.forEach(function(v){
+        var y = Y(v).toFixed(1);
+        svg.appendChild(node("line", {x1:padL, x2:W - padR, y1:y, y2:y, stroke:v === 0 ? ZERO : GRID, "stroke-width":1, "shape-rendering":"crispEdges"}));
+        svg.appendChild(node("text", {x:padL - 8, y:+y + 4, "text-anchor":"end", "font-size":12, fill:MUTED}, pct(v, 0)));
+      });
+    }
+    /* 위: 누적 수익률 */
+    svg.appendChild(node("text", {x:padL, y:top - 12, "font-size":13, "font-weight":600, fill:"#4B5261"}, t("ret.cum")));
+    grid(A, YA);
+    var pts = [[padL, YA(0)]].concat(days.map(function(d, i){ return [X(i), YA(d.c)]; }));
+    var line = pts.map(function(p, i){ return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
+    svg.appendChild(node("path", {d:line + "L" + X(n - 1).toFixed(1) + " " + YA(0).toFixed(1) + "L" + padL + " " + YA(0).toFixed(1) + "Z", fill:NAVY, opacity:0.08}));
+    svg.appendChild(node("path", {d:line, fill:"none", stroke:NAVY, "stroke-width":2, "stroke-linejoin":"round", "stroke-linecap":"round"}));
+    if (days[low].c < 0 && low !== n - 1){
+      svg.appendChild(node("circle", {cx:X(low), cy:YA(days[low].c), r:4, fill:NAVY, stroke:"#fff", "stroke-width":2}));
+      svg.appendChild(node("text", {x:X(low), y:YA(days[low].c) + 22, "text-anchor":"middle", "font-size":12.5, fill:"#4B5261"}, t("ret.low") + " " + pct(days[low].c, 1)));
+    }
+    svg.appendChild(node("circle", {cx:X(n - 1), cy:YA(last.c), r:4.5, fill:NAVY, stroke:"#fff", "stroke-width":2}));
+    svg.appendChild(node("text", {x:X(n - 1) - 10, y:YA(last.c) + 5, "text-anchor":"end", "font-size":14, "font-weight":700, fill:INK}, pct(last.c, 1)));
+    /* 아래: 일 수익률 */
+    svg.appendChild(node("text", {x:padL, y:tB - 12, "font-size":13, "font-weight":600, fill:"#4B5261"}, t("ret.bars")));
+    grid(B, YB);
+    var bw = Math.max(4, Math.min(24, slot - 6)), y0 = YB(0), bars = [];
+    days.forEach(function(d, i){
+      var y1 = YB(d.r);
+      if (d.r !== 0 && Math.abs(y1 - y0) < 2) y1 = y0 + (d.r > 0 ? -2 : 2);
+      var p = node("path", {d:d.r === 0 ? "" : bar(X(i), bw, y0, y1), fill:d.r >= 0 ? UP : DN});
+      svg.appendChild(p); bars.push(p);
+    });
+    [[best, 1], [worst, -1]].forEach(function(b){
+      var d = days[b[0]]; if (b[1] > 0 ? d.r <= 0 : d.r >= 0) return;
+      var y = YB(d.r) + (b[1] > 0 ? -8 : 18);
+      svg.appendChild(node("text", {x:X(b[0]), y:y, "text-anchor":b[0] === n - 1 ? "end" : "middle", "font-size":12.5, "font-weight":600, fill:INK}, pct(d.r, 1)));
+    });
+    /* 날짜 눈금 */
+    var every = Math.max(1, Math.ceil((mob ? 40 : 46) / slot));
+    days.forEach(function(d, i){
+      var show = i === n - 1 || (i % every === 0 && n - 1 - i >= every * 0.7);
+      if (show) svg.appendChild(node("text", {x:X(i), y:H - 9, "text-anchor":i === n - 1 && slot < 30 ? "end" : "middle", "font-size":12, fill:MUTED}, md(d.d)));
+    });
+    /* 가리키는 날 표시 */
+    var cross = node("g", {visibility:"hidden"});
+    var vline = node("line", {y1:top - 4, y2:tB + hB, stroke:INK, "stroke-opacity":0.28, "stroke-width":1, "shape-rendering":"crispEdges"});
+    var cdot = node("circle", {r:4.5, fill:NAVY, stroke:"#fff", "stroke-width":2});
+    cross.appendChild(vline); cross.appendChild(cdot); svg.appendChild(cross);
+    box.textContent = ""; box.appendChild(svg);
+    G = {padL:padL, slot:slot, X:X, YA:YA, top:top, W:W, bars:bars, cross:cross, vline:vline, cdot:cdot};
+  }
+  function idxAt(clientX){
+    var r = box.getBoundingClientRect();
+    return Math.max(0, Math.min(n - 1, Math.floor((clientX - r.left - G.padL) / G.slot)));
+  }
+  function rowEl(color, value, label){
+    var row = document.createElement("div"); row.className = "row";
+    var k = document.createElement("i"); k.style.background = color;
+    var b = document.createElement("b"); b.textContent = value;
+    var s = document.createElement("span"); s.textContent = label;
+    row.appendChild(k); row.appendChild(b); row.appendChild(s); return row;
+  }
+  function show(i){
+    if (!G) return; sel = i;
+    var d = days[i], x = G.X(i);
+    G.vline.setAttribute("x1", x); G.vline.setAttribute("x2", x);
+    G.cdot.setAttribute("cx", x); G.cdot.setAttribute("cy", G.YA(d.c));
+    G.cross.setAttribute("visibility", "visible");
+    G.bars.forEach(function(b, j){ b.setAttribute("opacity", j === i ? 1 : 0.32); });
+    tip.textContent = "";
+    var dt = document.createElement("div"); dt.className = "dt";
+    dt.textContent = fmtDate(d.d, true) + (i === n - 1 && D.partial ? " · " + t("ret.partial") : "");
+    tip.appendChild(dt);
+    tip.appendChild(rowEl(d.r >= 0 ? UP : DN, pct(d.r, 2), t("ret.bars")));
+    tip.appendChild(rowEl(NAVY, pct(d.c, 2), t("ret.cum")));
+    var ks = Object.keys(d.k || {}).filter(function(c){ return Math.abs(d.k[c]) >= 0.05; })
+      .sort(function(a, b){ return Math.abs(d.k[b]) - Math.abs(d.k[a]); });
+    if (ks.length || closes[d.d]){
+      var more = document.createElement("div"); more.className = "more";
+      if (ks.length){
+        var l1 = document.createElement("div"); l1.textContent = t("ret.k"); more.appendChild(l1);
+        var l1b = document.createElement("div"); l1b.className = "ks";
+        ks.slice(0, 6).forEach(function(c){ var sp = document.createElement("span"); sp.textContent = c + " " + pp(d.k[c]); l1b.appendChild(sp); });
+        more.appendChild(l1b);
+      }
+      if (closes[d.d]){ var l2 = document.createElement("div"); l2.textContent = fill(t("ret.closes"), {n:closes[d.d]}); more.appendChild(l2); }
+      tip.appendChild(more);
+    }
+    tip.hidden = false;
+    var fr = fig.getBoundingClientRect(), br = box.getBoundingClientRect(), tw = tip.offsetWidth;
+    var left = br.left - fr.left + x + 14;
+    if (left + tw > fr.width) left = br.left - fr.left + x - 14 - tw;
+    tip.style.left = Math.max(0, left) + "px";
+    tip.style.top = (br.top - fr.top + G.top + 4) + "px";
+  }
+  function hide(){
+    sel = -1; tip.hidden = true;
+    if (G){ G.cross.setAttribute("visibility", "hidden"); G.bars.forEach(function(b){ b.setAttribute("opacity", 1); }); }
+  }
+  box.addEventListener("pointermove", function(e){ if (G && e.pointerType !== "touch") show(idxAt(e.clientX)); });
+  box.addEventListener("pointerdown", function(e){ if (G) show(idxAt(e.clientX)); });
+  box.addEventListener("pointerleave", function(e){ if (e.pointerType !== "touch" && document.activeElement !== box) hide(); });
+  document.addEventListener("pointerdown", function(e){ if (!box.contains(e.target)) hide(); });
+  box.addEventListener("focus", function(){ show(sel >= 0 ? sel : n - 1); });
+  box.addEventListener("blur", hide);
+  box.addEventListener("keydown", function(e){
+    var k = e.key, i = sel < 0 ? n - 1 : sel;
+    if (k === "ArrowRight" || k === "ArrowLeft"){ e.preventDefault(); show(Math.max(0, Math.min(n - 1, i + (k === "ArrowRight" ? 1 : -1)))); }
+    else if (k === "Home" || k === "End"){ e.preventDefault(); show(k === "Home" ? 0 : n - 1); }
+    else if (k === "Escape") hide();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(function(){ var s = sel; draw(); if (s >= 0) show(s); }).observe(box);
+  else window.addEventListener("resize", function(){ draw(); });
+  function texts(){
+    var o = {a:fmtDate(days[0].d), b:fmtDate(last.d), n:n, up:up, down:down, best:pct(days[best].r, 1), worst:pct(days[worst].r, 1), c:pct(last.c, 1)};
+    document.getElementById("retCum").textContent = pct(last.c, 1);
+    document.getElementById("retSum").textContent = fill(t("ret.sum"), o);
+    box.setAttribute("aria-label", fill(t("ret.aria"), o));
+    document.getElementById("retAsof").textContent = fill(t("ret.asof"), {t:D.asof + " KST"});
+    var tb = document.getElementById("retRows"); tb.textContent = "";
+    days.slice().reverse().forEach(function(d){
+      var tr = document.createElement("tr");
+      var th = document.createElement("th"); th.scope = "row"; th.textContent = d.d + (d === last && D.partial ? " *" : ""); tr.appendChild(th);
+      [[d.r, true], [d.c, false]].forEach(function(v){ var td = document.createElement("td"); td.textContent = pct(v[0], 2); if (v[1]) td.className = v[0] > 0 ? "up" : v[0] < 0 ? "dn" : ""; tr.appendChild(td); });
+      var tk = document.createElement("td"); tk.className = "k";
+      Object.keys(d.k || {}).forEach(function(c){
+        if (Math.abs(d.k[c]) < 0.05) return;
+        var s = document.createElement("span"); s.appendChild(document.createTextNode(c + " "));
+        var b = document.createElement("b"); b.textContent = (d.k[c] > 0 ? "+" : "−") + Math.abs(d.k[c]).toFixed(2); s.appendChild(b); tk.appendChild(s);
+      });
+      tr.appendChild(tk); tb.appendChild(tr);
+    });
+  }
+  return function(){ texts(); var s = sel; draw(); if (s >= 0) show(s); };
+})();
+/* ===== /일별 수익률 그래프 ===== */
 function setLang(l){
   if (LANGS.indexOf(l) < 0) l = "ko";
   cur = l;
@@ -1175,6 +1442,8 @@ function setLang(l){
   document.title = t("meta.title");
   metaDesc.setAttribute("content", t("meta.desc"));
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
+  renderReturns();
+  swapDashImages();
   updateApplyAction();
   try { localStorage.setItem("cb_lang", l); } catch(e) {}
 }
