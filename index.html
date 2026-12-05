@@ -728,11 +728,12 @@ footer p{margin:0 0 6px}
 <section class="sec apply" id="apply">
   <div class="wrap">
     <h2 data-i18n="ap.h">사전 신청</h2>
-    <p class="sub" data-i18n="ap.p">출시 소식은 텔레그램 채널에서 가장 먼저 알려 드립니다. 지금은 결제를 받지 않습니다.</p>
+    <p class="sub" data-i18n="ap.p">출시 소식은 이메일로 알려 드립니다. 지금은 결제를 받지 않습니다.</p>
     <div class="tgcta">
-      <p data-i18n="ap.s1">아래 버튼으로 텔레그램 채널에 들어오시면 사전 신청이 됩니다.</p>
-      <p data-i18n="ap.s2">출시 일정, 가입 방법, 설치 예약은 채널 공지로 안내합니다.</p>
-      <a class="btn tgbtn" id="tgBtn" target="_blank" rel="noopener" aria-disabled="true"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.4 3.7 2.9 10.8c-1.3.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.9zm-12.5 9.7 9.4-6c.5-.3.9-.1.5.2l-8 7.3-.3 3.4z"/></svg><span class="on" data-i18n="ap.tg">텔레그램 채널 열기</span><span class="off" data-i18n="ap.tgwait">채널 주소 준비 중</span></a>
+      <p data-i18n="ap.s1">아래 버튼을 누르거나 메일 주소로 '사전 신청'이라고 보내 주시면 됩니다. 관심 있는 상품(반자동·완전자동)을 함께 적어 주세요.</p>
+      <p data-i18n="ap.s2">출시 일정과 가입 방법은 보내 주신 메일로 안내합니다. 받은 메일 주소는 출시 안내에만 쓰고, 지워 달라고 하시면 바로 지웁니다.</p>
+      <a class="btn tgbtn" id="tgBtn" href="mailto:shinsenseang@gmail.com?subject=%5B%EC%BD%94%EC%9D%B8%20%EC%A0%84%EC%9E%A5%20LIVE%5D%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7l6.6 4.4L18.6 7H5.4z"/></svg><span data-i18n="ap.mail">메일로 사전 신청</span></a>
+      <p class="fine"><span data-i18n="ap.addr">받는 메일 주소</span>: <a href="mailto:shinsenseang@gmail.com">shinsenseang@gmail.com</a></p>
       <p class="fine" data-i18n="ap.s3">운영자가 먼저 개인 메시지로 연락하거나 입금을 요구하지 않습니다. 그런 연락은 사칭입니다.</p>
       <p class="fine" data-i18n="ap.age">만 19세 이상만 신청할 수 있습니다.</p>
     </div>
@@ -751,8 +752,8 @@ footer p{margin:0 0 6px}
 <script>
 (function(){
 "use strict";
-/* ===== 사전 신청 텔레그램 주소 (정해지면 여기만 바꾼다. 예: https://t.me/채널이름) ===== */
-var TELEGRAM_URL = "";
+/* ===== 사전 신청 메일 주소 (바꾸면 여기와 HTML 사전 신청 버튼·주소 두 곳) ===== */
+var APPLY_EMAIL = "shinsenseang@gmail.com";
 
 /* ===== 대시보드 예시 화면: 그리기 · 미리보기 복제 · 크기 맞춤 · 탭 ===== */
 function rng(seed){ var s = seed >>> 0; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -848,15 +849,15 @@ tabs.forEach(function(t, i){
   });
 });
 var tgBtn = document.getElementById("tgBtn");
-if (tgBtn && TELEGRAM_URL){ tgBtn.href = TELEGRAM_URL; tgBtn.removeAttribute("aria-disabled"); }
+if (tgBtn){ tgBtn.addEventListener("click", function(){ var l = (document.documentElement.lang || "ko").slice(0, 2); var sub = {ko:"[코인 전장 LIVE] 사전 신청", en:"[Coin Battle LIVE] Pre-register", ja:"[Coin Battle LIVE] 事前登録", zh:"[Coin Battle LIVE] 预约登记"}[l] || "[Coin Battle LIVE] Pre-register"; tgBtn.href = "mailto:" + APPLY_EMAIL + "?subject=" + encodeURIComponent(sub); }); }
 
 var T = {
 en:{
- "ap.tgwait":"Channel link coming soon",
- "ap.tg":"Open the Telegram channel",
+ "ap.addr":"Email",
+ "ap.mail":"Pre-register by email",
  "ap.s3":"We never message you first or ask for money in a private message. Anyone who does is an impersonator.",
- "ap.s2":"Launch dates, how to sign up and setup bookings are announced in the channel.",
- "ap.s1":"Join the Telegram channel with the button below and you're pre-registered.",
+ "ap.s2":"We'll reply by email with launch dates and how to sign up. Your email address is used only for launch news and deleted whenever you ask.",
+ "ap.s1":"Tap the button below or email the address with \"pre-register\". Please mention which plan interests you (semi-auto or full auto).",
  "d4.close":"Close",
  "d4.msg":"Message",
  "d4.today":"Today",
@@ -976,18 +977,18 @@ en:{
  "q4":"Which exchange does it use?","a4":"Your own exchange account. The list of supported exchanges goes to pre-registrants first at launch.",
  "q5":"Can I share the signals I receive?","a5":"No. Signals can differ very slightly between users, so a leak can be traced back. Sharing can end your subscription.",
  "q6":"What happens if I stop subscribing?","a6":"From the next decision no signals arrive, so no new entries are made. Take-profit and stop-loss orders already on the exchange remain, so manage any open positions yourself or close them with the executor's 'Close everything' button. Semi-auto alerts simply stop.",
- "ap.h":"Pre-register","ap.p":"Launch news goes out first on our Telegram channel. No payment is taken now.",
+ "ap.h":"Pre-register","ap.p":"Launch news goes out by email. No payment is taken now.",
  
  "ap.age":"You must be 19 or older.",
  
  "ft.1":"Crypto Battle LIVE is run by AutoFutures, a solo developer.","ft.2":"This page does not recommend any investment."
 },
 ja:{
- "ap.tgwait":"チャンネルURL準備中",
- "ap.tg":"Telegram チャンネルを開く",
+ "ap.addr":"送信先メール",
+ "ap.mail":"メールで事前登録",
  "ap.s3":"運営者から個別メッセージで先に連絡したり、入金を求めたりすることはありません。そのような連絡はなりすましです。",
- "ap.s2":"公開日程、申込方法、設置の予約はチャンネルでお知らせします。",
- "ap.s1":"下のボタンから Telegram チャンネルに参加すると、事前登録になります。",
+ "ap.s2":"公開日程と申込方法は、いただいたメールにご案内します。メールアドレスは公開のお知らせにのみ使い、削除のご依頼があればすぐに削除します。",
+ "ap.s1":"下のボタンを押すか、メールアドレスに「事前登録」と送ってください。気になるプラン（半自動・全自動）もお書きください。",
  "d4.close":"閉じる",
  "d4.msg":"メッセージ",
  "d4.today":"今日",
@@ -1107,18 +1108,18 @@ ja:{
  "q4":"どの取引所を使いますか?","a4":"ご本人名義の取引所口座を使います。対応取引所の一覧は、公開時に事前登録の方へ先にお知らせします。",
  "q5":"受け取ったシグナルを他の人と共有できますか?","a5":"できません。シグナルは利用者ごとにごくわずかに異なることがあり、外に漏れると誰のものか分かります。違反すると契約が解除されることがあります。",
  "q6":"契約をやめるとどうなりますか？","a6":"次の判断からシグナルが届かないので、新規エントリーはしません。取引所に置いた利確・損切り注文は残るため、残ったポジションはご自身で管理するか、実行プログラムの「すべて決済」ボタンで決済してください。半自動は通知が止まります。",
- "ap.h":"事前登録","ap.p":"公開のお知らせは Telegram チャンネルで最初にお届けします。現在、支払いは受け付けていません。",
+ "ap.h":"事前登録","ap.p":"公開のお知らせはメールでお届けします。現在、支払いは受け付けていません。",
  
  "ap.age":"19歳以上の方のみお申し込みいただけます。",
  
  "ft.1":"Crypto Battle LIVE 運営:AutoFutures(個人開発)","ft.2":"このページは特定の投資を勧誘するものではありません。"
 },
 zh:{
- "ap.tgwait":"频道链接准备中",
- "ap.tg":"打开 Telegram 频道",
+ "ap.addr":"收件邮箱",
+ "ap.mail":"通过邮件预约登记",
  "ap.s3":"运营方不会主动私信你，也不会私下要求转账。这类联系都是冒充。",
- "ap.s2":"上线时间、注册方式和安装预约都会在频道公告。",
- "ap.s1":"点击下方按钮加入 Telegram 频道，即完成预约登记。",
+ "ap.s2":"上线时间和注册方式会回复到你的邮箱。你的邮箱只用于上线通知，如需删除，我们会立即删除。",
+ "ap.s1":"点击下方按钮，或发送“预约登记”到下方邮箱即可。请写明你感兴趣的方案（半自动或全自动）。",
  "d4.close":"关闭",
  "d4.msg":"消息",
  "d4.today":"今天",
@@ -1238,7 +1239,7 @@ zh:{
  "q4":"用哪个交易所？","a4":"使用你本人名下的交易所账户。支持的交易所列表会在上线时优先通知预约用户。",
  "q5":"可以把收到的信号分享给别人吗？","a5":"不可以。每位用户收到的信号可能略有不同，泄露后可以查到来源。违反者可能被终止服务。",
  "q6":"停止订阅会怎样？","a6":"从下一次判断起不再收到信号，因此不会开新仓。已挂在交易所的止盈、止损单会保留，剩下的仓位请自己管理，或用执行程序的“全部平仓”按钮平仓。半自动则停止通知。",
- "ap.h":"预约登记","ap.p":"上线消息会最先在 Telegram 频道发布。目前不收取任何费用。",
+ "ap.h":"预约登记","ap.p":"上线消息会通过电子邮件通知。目前不收取任何费用。",
  
  "ap.age":"仅限年满 19 岁人士登记。",
  
