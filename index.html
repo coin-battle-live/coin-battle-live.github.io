@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>코인 전장 LIVE | 반자동·완전자동 사전 신청</title>
-<meta name="description" content="코인 전장 LIVE 방송의 자동매매를 내 거래소 계정에서 쓰는 두 가지 방법. 반자동 월 1만원, 완전자동 월 10만원(설치비 별도). 출시 준비 중이며 사전 신청을 받습니다.">
+<title>코인 전장 LIVE | 가격 알림과 운영자 체결 소식</title>
+<meta name="description" content="직접 정한 가격에 도달하면 알림을 받고, 코인 6종 중 고른 1종의 운영자 체결 소식을 받아보세요. 월 30,000원, 최초 설치비 별도. 사전 신청 중입니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="코인 전장 LIVE | 반자동·완전자동 사전 신청">
-<meta property="og:description" content="반자동 월 1만원, 완전자동 월 10만원(설치비 별도). 출시 준비 중, 사전 신청 접수.">
+<meta property="og:title" content="코인 전장 LIVE | 가격 알림과 운영자 체결 소식">
+<meta property="og:description" content="직접 정한 가격 알림과 선택한 코인 1종의 운영자 체결 소식. 월 30,000원, 최초 설치비 별도.">
 <meta property="og:url" content="https://coin-battle-live.github.io/">
 <meta property="og:image" content="https://coin-battle-live.github.io/img/og.jpg">
 <link rel="canonical" href="https://coin-battle-live.github.io/">
@@ -46,7 +46,6 @@ a:hover{text-decoration-color:var(--navy)}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:2px}
 img{max-width:100%}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .num{font-variant-numeric:tabular-nums}
 
 /* 머리줄 */
@@ -70,24 +69,16 @@ img{max-width:100%}
 h1{font-size:clamp(29px,4.2vw,44px);line-height:1.24;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
 .lead{font-size:17px;color:var(--ink2);max-width:34em;margin:0 0 26px}
 .offer{margin:0 0 28px;border-top:2px solid var(--ink)}
-.offer>div{display:grid;grid-template-columns:92px 1fr;column-gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.offer>div{display:grid;grid-template-columns:116px 1fr;column-gap:16px;padding:16px 0;border-bottom:1px solid var(--rule)}
 .offer dt{font-weight:700;grid-row:span 2;padding-top:2px}
 .offer dd{margin:6px 0 0;color:var(--ink2);font-size:15.5px}
 .offer dd.price{margin:0;font-weight:700;font-size:20px;line-height:1.35;color:var(--navy);font-variant-numeric:tabular-nums}
-.price small{display:block;font-size:15px;font-weight:600}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
 .btn{display:inline-block;font:inherit;font-weight:600;background:var(--navy);color:#fff;text-decoration:none;padding:13px 22px;border:0;border-radius:6px;cursor:pointer}
 .btn:hover{background:var(--navy-ink)}
 .link{font-weight:600}
 .hero-fig{margin:0}
-.shot{position:relative}
 .shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#cfd5de}
-.cue-strip{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 14px}
-.onair{width:10px;height:10px;border-radius:50%;background:var(--tally);align-self:center;flex:none}
-.cs-label{font-size:14px;color:var(--ink2)}
-.cs-time{font-size:21px;font-variant-numeric:tabular-nums}
-.cs-local{font-size:13px;color:var(--ink2)}
-.cs-left{margin-left:auto;font-size:15px;font-weight:600;color:var(--tally);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hero-fig figcaption{font-size:13px;color:var(--ink2);margin-top:8px}
 
 /* 섹션 공통 */
@@ -97,20 +88,13 @@ h3{font-size:19px;line-height:1.4;margin:52px 0 16px}
 .sub{color:var(--ink2);max-width:40em;margin:0 0 32px;font-size:16.5px}
 .fine{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
 
-/* 큐시트·비교 표 */
-table{width:100%;border-collapse:collapse;font-size:15.5px}
-th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--rule)}
-thead th{background:var(--sheet);font-size:14px;font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink);padding-top:11px;padding-bottom:11px}
-.cue tbody th{color:var(--navy);font-weight:700;white-space:nowrap;width:15%}
-.cue td{width:28.3%}
-.none{color:var(--mute)}
-.cue tr.edge td:last-child{font-weight:700}
-.cmp thead th:not(:first-child){font-size:16px;color:var(--ink)}
-.cmp tbody th{width:17%;font-weight:600}
-.cmp td{width:41.5%}
-.cmp .price-row td{font-size:16.5px}
-.cmp .price-row strong{display:block;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums}
-.note{display:block;margin-top:8px;font-size:14px;line-height:1.55;color:var(--ink2)}
+/* 요금표 */
+.fee{width:100%;max-width:640px;border-collapse:collapse;font-size:16px}
+.fee th,.fee td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.fee thead th{background:var(--sheet);font-size:14px;font-weight:600;color:var(--ink2);border-bottom:2px solid var(--ink)}
+.fee tbody th{font-weight:600}
+.fee td:last-child,.fee thead th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.fee td{color:var(--navy);font-weight:700}
 
 /* 대시보드 4종: 미리보기 탭 + 기기 화면 */
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
@@ -157,7 +141,6 @@ thead th{background:var(--sheet);font-size:14px;font-weight:600;color:var(--ink2
 .d1 .live{width:9px;height:9px;border-radius:50%;background:#FF4D57;box-shadow:0 0 8px #FF4D57}
 .d1 .hud-c{left:50%;transform:translateX(-50%)}
 .d1 .hud-c b{font-size:20px;font-variant-numeric:tabular-nums}
-.d1 .hud-c em{font-style:normal;color:#FFD27A;font-weight:700;font-variant-numeric:tabular-nums}
 .d1 .hud-r{right:16px;font-size:13px}
 .d1 .ok{width:8px;height:8px;border-radius:50%;background:#3DD68C;box-shadow:0 0 6px #3DD68C}
 .d1 svg.lanes{position:absolute;inset:0;width:1280px;height:720px}
@@ -209,7 +192,6 @@ thead th{background:var(--sheet);font-size:14px;font-weight:600;color:var(--ink2
 .d2plot svg{position:absolute;left:0;top:0;width:880px;height:650px}
 .lvl{position:absolute;right:84px;transform:translateY(-50%);font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lvl.g{background:#1B8A5A}.lvl.i{background:#1F2C6B}.lvl.r{background:#C8202A}.lvl.n{background:#15181E;right:2px}
-.dl{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#6B4E00;background:#FFF3CC;border:1px solid #F0D27A;border-radius:4px;padding:1px 6px;white-space:nowrap}
 .mk2{position:absolute;transform:translateX(-50%);font-size:11.5px;font-weight:700;color:#1F2C6B;background:#E8EBF6;border-radius:4px;padding:2px 7px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .d2side{position:absolute;right:16px;top:72px;width:328px;display:flex;flex-direction:column;gap:12px}
 .d2side section{background:#fff;border:1px solid #E3E6EB;border-radius:10px;padding:14px 16px}
@@ -302,33 +284,17 @@ thead th{background:var(--sheet);font-size:14px;font-weight:600;color:var(--ink2
 .mc .prow2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-size:14px}
 .mc .prow2 .seg{width:190px}
 
-/* 사전 신청: 텔레그램 */
-.tgcta{max-width:600px}
-.tgcta p{margin:0 0 10px}
-.tgbtn{display:inline-flex;align-items:center;gap:10px;margin:16px 0 20px}
-.tgbtn .off{display:none}
-.tgbtn[aria-disabled=true]{background:#8A909C;cursor:default}
-.tgbtn[aria-disabled=true] .on{display:none}
-.tgbtn[aria-disabled=true] .off{display:inline}
+/* 체결 소식 예시 */
+.news-example{max-width:640px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:18px 0}
+.news-example .fine{margin:0 0 8px;color:var(--navy);font-weight:600}
+.news-example h3{margin:0 0 8px}
+.news-example p:last-child{margin:0;color:var(--ink2)}
 
-/* 완전자동 흐름 */
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:26px}
-.flow li{position:relative;border-top:3px solid var(--mute);padding:12px 4px 0 0}
-.flow li.mine{border-color:var(--navy)}
-.flow .side{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px}
-.flow li.mine .side{color:var(--navy)}
-.flow b{display:block;font-size:17px;margin-bottom:4px}
-.flow b .n{display:inline-block;min-width:1.4em;color:var(--ink2);font-variant-numeric:tabular-nums}
-.flow span.d{display:block;color:var(--ink2);font-size:15px}
-.flow li:not(:last-child)::after{content:"";position:absolute;left:12px;bottom:-21px;width:9px;height:9px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg)}
-.two{display:grid;grid-template-columns:1fr;gap:8px 48px}
-.ctl{margin:0;padding-left:1.15em}
-.ctl li{margin:7px 0}
-.fee{font-size:15px;table-layout:fixed}
-.fee th:first-child{width:64%}
-.fee td.n,.fee th.n{text-align:right;font-variant-numeric:tabular-nums}
-.fee td:first-child{font-weight:600}
-.fee small{display:block;font-size:13px;margin-top:2px;color:var(--ink2);font-weight:400}
+/* 사전 신청 이메일 */
+.apply-form{max-width:600px}
+.apply-form label{display:block;font-weight:600;margin-bottom:6px}
+.apply-form select{display:block;width:100%;max-width:320px;min-height:44px;padding:8px 10px;border:1px solid var(--mute);border-radius:6px;background:#fff;color:var(--ink);font:inherit}
+.apply-form .btn{display:inline-flex;align-items:center;gap:10px;margin:16px 0}
 
 /* 위험·질문 */
 .risk{list-style:none;margin:0;padding:0;border:1px solid var(--rule);border-left:4px solid var(--tally);border-radius:4px}
@@ -349,31 +315,13 @@ footer p{margin:0 0 6px}
   .wrap{padding:0 32px}
   .nav{display:flex}
 }
-@media (min-width:880px){
-  .two{grid-template-columns:1fr 1fr}
-  .flow{grid-template-columns:repeat(4,1fr);gap:22px}
-  .flow li:not(:last-child)::after{left:auto;right:-15px;bottom:auto;top:-9px;transform:rotate(-45deg)}
-}
 @media (min-width:980px){
   .hero{grid-template-columns:1.15fr .85fr;gap:52px;padding-top:60px;padding-bottom:80px;align-items:start}
   .hero-fig{margin-top:44px}
   .sec{padding:80px 0}
 }
 @media (max-width:719px){
-  .cue thead,.cmp thead{display:none}
-  .cue tr,.cmp tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}
-  .cue tbody tr:first-child,.cmp tbody tr:first-child{border-top:2px solid var(--ink)}
-  .cue tbody th,.cmp tbody th{display:block;width:auto;padding:0 0 8px;border:0;font-size:16px}
-  .cue td{display:grid;grid-template-columns:72px 1fr;gap:10px;width:auto;padding:4px 0;border:0}
-  .cue td::before{content:attr(data-label);font-size:13px;color:var(--ink2);padding-top:2px}
-  .cue td.none{display:none}
-  .cmp tr{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
-  .cmp tbody th{grid-column:1/-1}
-  .cmp td{width:auto;padding:0;border:0;font-size:15px}
-  .cmp td::before{content:attr(data-label);display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:3px}
-  .cmp .price-row strong{font-size:18px}
-  .offer>div{grid-template-columns:76px 1fr;column-gap:12px}
-  .cs-left{margin-left:0;flex-basis:100%;padding-left:20px}
+  .offer>div{grid-template-columns:minmax(86px,29%) 1fr;column-gap:12px}
 }
 .ls{display:none}
 @media (max-width:430px){.langs .lf{display:none}.langs .ls{display:inline}.top .wrap{gap:12px}}
@@ -394,7 +342,7 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span><span data-i18n="brand">코인 전장 LIVE</span></a>
     <nav class="nav" aria-label="menu">
-      <a href="#compare" data-i18n="nav.compare">상품 비교</a>
+      <a href="#compare" data-i18n="nav.compare">이용 요금</a>
       <a href="#apply" data-i18n="nav.apply">사전 신청</a>
     </nav>
     <div class="langs" role="group" aria-label="Language">
@@ -407,23 +355,23 @@ footer p{margin:0 0 6px}
 <section class="wrap hero" id="top">
   <div>
     <p class="status" data-i18n="hero.status">출시 준비 중입니다. 지금은 사전 신청만 받습니다.</p>
-    <h1 data-i18n="hero.h1">전장은 방송에서 보고,<br>내 계좌는 내 방식으로.</h1>
-    <p class="lead" data-i18n="hero.lead">코인 전장 LIVE에서 매일 한국시간 01시, 09시, 17시에 판단하는 자동매매를 보셨다면, 내 거래소 계정에서 쓰는 방법은 두 가지입니다.</p>
+    <h1 data-i18n="hero.h1">내가 정한 가격 알림,<br>운영자의 체결 소식</h1>
+    <p class="lead" data-i18n="hero.lead">내가 정한 가격에 도달하면 알림을 받습니다. 운영자의 거래는 청산이 끝난 뒤, 선택한 코인 1종의 체결 소식으로 받아봅니다.</p>
     <dl class="offer">
       <div>
-        <dt data-i18n="p.semi">반자동</dt>
-        <dd class="price" data-i18n="hero.semi.price">월 1만원</dd>
-        <dd data-i18n="hero.semi.desc">코인별로 내가 정한 진입·청산 가격에 닿으면 알려 드립니다. 주문은 내가 합니다.</dd>
+        <dt data-i18n="hero.plan">월 구독료</dt>
+        <dd class="price" data-i18n="price.month">30,000원</dd>
+        <dd data-i18n="hero.plan.desc">가격 알림과 코인 1종의 체결 소식</dd>
       </div>
       <div>
-        <dt data-i18n="p.full">완전자동</dt>
-        <dd class="price" data-i18n="hero.full.price">월 10만원<small>설치비 별도: 원격 70만원, 대면 120만원</small></dd>
-        <dd data-i18n="hero.full.desc">정시 판단 신호를 내 PC의 실행기가 받아 내 거래소 계정에 주문합니다.</dd>
+        <dt data-i18n="hero.setup">최초 설치비</dt>
+        <dd class="price" data-i18n="hero.setup.price">비대면 30만원 · 대면 100만원</dd>
+        <dd data-i18n="hero.setup.desc">가격 알림을 이용할 수 있도록 초기 설정을 도와드립니다.</dd>
       </div>
     </dl>
     <div class="cta">
       <a class="btn" href="#apply" data-i18n="cta.apply">사전 신청하기</a>
-      <a class="link" href="#compare" data-i18n="cta.compare">두 상품 자세히 비교</a>
+      <a class="link" href="#compare" data-i18n="cta.compare">이용 요금 보기</a>
     </div>
   </div>
   <figure class="hero-fig">
@@ -432,50 +380,21 @@ footer p{margin:0 0 6px}
         <source media="(max-width:700px)" srcset="img/hero_m.jpg">
         <img src="img/hero.jpg" width="1600" height="900" alt="코인 전장 LIVE 방송의 전장 배경 그림" data-i18n-alt="hero.alt">
       </picture>
-      <div class="cue-strip">
-        <span class="onair" aria-hidden="true"></span>
-        <span class="cs-label" data-i18n="cd.next">다음 판단</span>
-        <strong class="cs-time" id="cdTime">--:--</strong>
-        <span class="cs-local" id="cdLocal"></span>
-        <span class="cs-left"><span id="cdLeft">--:--:--</span> <span data-i18n="cd.left">남음</span></span>
-      </div>
     </div>
     <figcaption data-i18n="hero.cap">코인 전장 LIVE 방송 배경 그림</figcaption>
   </figure>
 </section>
 
-<section class="sec" id="schedule">
-  <div class="wrap">
-    <h2 data-i18n="cue.h">하루 세 번, 정해진 시각에 판단합니다</h2>
-    <p class="sub" data-i18n="cue.p">판단 시각은 한국시간 01:00, 09:00, 17:00입니다. 판단 전후로 방송과 두 상품에서 일어나는 일을 시간 순서대로 적었습니다.</p>
-    <table class="cue">
-      <thead><tr><th data-i18n="cue.c0">시점</th><th data-i18n="cue.c1">방송</th><th data-i18n="p.semi">반자동</th><th data-i18n="p.full">완전자동</th></tr></thead>
-      <tbody>
-        <tr><th data-i18n="cue.r1.t">판단 5분 전</th><td data-i18n="cue.r1.a">카운트다운 시작</td><td data-i18n="cue.r1.b">판단 시각 알림 (켜 둔 경우)</td><td data-i18n="cue.r1.c">실행기가 중계 서버에 접속해 구독 상태를 확인합니다</td></tr>
-        <tr><th data-i18n="cue.r2.t">정각</th><td data-i18n="cue.r2.a">코인별 판단 결과 발표</td><td data-i18n="cue.r2.b">판단 결과는 방송에서 확인</td><td data-i18n="cue.r2.c">서명된 신호를 받아 확인한 뒤, 내가 정한 한도 안에서 주문합니다</td></tr>
-        <tr><th data-i18n="cue.r3.t">주문 직후</th><td data-i18n="cue.r3.a">전장에 진입가·익절·손절 표시</td><td class="none"><span aria-hidden="true">—</span><span class="sr" data-i18n="na">해당 없음</span></td><td data-i18n="cue.r3.c">익절·손절 주문을 거래소에 바로 걸어 둡니다. PC가 꺼져도 남습니다</td></tr>
-        <tr><th data-i18n="cue.r4.t">판단과 판단 사이</th><td data-i18n="cue.r4.a">24시간 전장 중계</td><td data-i18n="cue.r4.b">내가 정한 진입·청산 가격에 닿으면 알림</td><td data-i18n="cue.r4.c">거래소에 걸어 둔 익절·손절이 체결되면 알림</td></tr>
-        <tr class="edge"><th data-i18n="cue.r5.t">신호를 못 받으면</th><td class="none"><span aria-hidden="true">—</span><span class="sr" data-i18n="na">해당 없음</span></td><td class="none"><span aria-hidden="true">—</span><span class="sr" data-i18n="na">해당 없음</span></td><td data-i18n="cue.r5.c">새로 진입하지 않습니다</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
 <section class="sec" id="compare">
   <div class="wrap">
-    <h2 data-i18n="cmp.h">두 상품 비교</h2>
-    <p class="sub" data-i18n="cmp.p">가장 큰 차이는 누가 판단하고 누가 주문하느냐입니다.</p>
-    <table class="cmp">
-      <thead><tr><th><span class="sr" data-i18n="cmp.item">항목</span></th><th data-i18n="p.semi">반자동</th><th data-i18n="p.full">완전자동</th></tr></thead>
+    <h2 data-i18n="cmp.h">이용 요금</h2>
+    <p class="sub" data-i18n="cmp.p">월 구독료에 가격 알림과 운영자 체결 소식이 포함됩니다. 최초 설치비는 비대면 또는 대면 중 선택한 방식으로 한 번만 부과됩니다.</p>
+    <table class="fee">
+      <thead><tr><th scope="col" data-i18n="cmp.item">항목</th><th scope="col" data-i18n="cmp.price">금액</th></tr></thead>
       <tbody>
-        <tr class="price-row"><th data-i18n="cmp.price">가격</th><td data-i18n="cmp.price.a"><strong>월 10,000원</strong></td><td data-i18n="cmp.price.b"><strong>월 100,000원</strong>설치비 별도(1회): 원격 700,000원, 대면 1,200,000원<span class="note">구독이 끝나면 다음 판단부터 신호가 멈춥니다. 거래소에 걸어 둔 익절·손절 주문은 그대로 남습니다.</span></td></tr>
-        <tr><th data-i18n="cmp.decide">누가 판단하나</th><td data-i18n="cmp.decide.a">내가. 코인별 진입·청산 가격을 미리 정해 둡니다</td><td data-i18n="cmp.decide.b">운영자 서버의 자동매매 엔진이 정시에 판단합니다</td></tr>
-        <tr><th data-i18n="cmp.order">누가 주문하나</th><td data-i18n="cmp.order.a">내가 직접</td><td data-i18n="cmp.order.b">내 PC의 실행기가 자동으로</td></tr>
-        <tr><th data-i18n="cmp.key">거래소 API 키</th><td data-i18n="cmp.key.a">필요 없습니다</td><td data-i18n="cmp.key.b">내 PC에만 저장합니다. 출금 권한은 끄고 IP를 제한하며, 운영자에게 보내지 않습니다</td></tr>
-        <tr><th data-i18n="cmp.install">설치</th><td data-i18n="cmp.install.a">없습니다. 웹앱이 텔레그램 안에서 열리고, 휴대폰 홈 화면에 추가할 수 있습니다</td><td data-i18n="cmp.install.b">윈도우·맥용 실행기를 원격 또는 대면으로 설치해 드립니다. 판단 시각에 PC가 켜져 있어야 합니다</td></tr>
-        <tr><th data-i18n="cmp.alert">알림</th><td data-i18n="cmp.alert.a">텔레그램 또는 대시보드. 길이는 짧게·중간·길게 중에서 고릅니다</td><td data-i18n="cmp.alert.b">반자동 알림에 더해 주문·체결·청산 알림</td></tr>
-        <tr><th data-i18n="cmp.login">로그인</th><td data-i18n="cmp.login.a">텔레그램 계정으로 (비밀번호 없음)</td><td data-i18n="cmp.login.b">텔레그램 계정과 기기 1대용 접속 열쇠</td></tr>
-        <tr><th data-i18n="cmp.dash">대시보드</th><td data-i18n="cmp.dash.a">여러 종류 중에서 골라 씁니다</td><td data-i18n="cmp.dash.b">반자동과 같습니다</td></tr>
+        <tr><th scope="row" data-i18n="hero.plan">월 구독료</th><td data-i18n="price.month">30,000원</td></tr>
+        <tr><th scope="row" data-i18n="price.remote.label">비대면 설치비 (1회)</th><td data-i18n="price.remote">300,000원</td></tr>
+        <tr><th scope="row" data-i18n="price.inperson.label">대면 설치비 (1회)</th><td data-i18n="price.inperson">1,000,000원</td></tr>
       </tbody>
     </table>
   </div>
@@ -483,8 +402,8 @@ footer p{margin:0 0 6px}
 
 <section class="sec" id="semi">
   <div class="wrap">
-    <h2 data-i18n="semi.h">반자동: 내가 정한 가격을 대신 지켜봅니다</h2>
-    <p class="sub" data-i18n="semi.p">코인마다 진입 가격과 청산(익절·손절) 가격을 적어 두면, 서버가 24시간 시세를 보다가 닿는 순간 알려 드립니다. 거래소 계정에는 연결하지 않으니 API 키도 필요 없습니다.</p>
+    <h2 data-i18n="semi.h">내가 정한 가격에 도달하면 알려 드립니다</h2>
+    <p class="sub" data-i18n="semi.p">코인별 알림 가격을 직접 설정하세요. 시세가 설정한 가격에 도달하면 알림이 옵니다. 매매는 본인이 직접 결정하고 주문하며, 이 서비스에는 거래소 API 키가 필요 없습니다.</p>
 
     <h3 data-i18n="semi.dash.h">대시보드는 네 가지 중에서 골라 씁니다</h3>
     <div class="tabs" role="tablist" aria-label="대시보드 종류" data-i18n-aria="d.tabs">
@@ -531,15 +450,15 @@ footer p{margin:0 0 6px}
               <span class="chip now" style="left:886px;top:320px"><small data-i18n="d1.front">전선</small><span data-i18n="m.now">현재</span> 1,605.4</span>
               <span class="chip in" style="left:896px;top:377px"><span data-i18n="d1.in">진입</span> 1,580.0</span>
               <span class="chip sl" style="left:911px;top:451px"><small data-i18n="d1.wall">성벽</small><span data-i18n="d1.sl">손절</span> 1,540.0</span>
-              <div class="hud hud-l"><span class="live"></span><b data-i18n="m.app">코인 전장 알림판</b><small data-i18n="d1.mode">반자동 · 내 가격 감시</small></div>
-              <div class="hud hud-c"><span data-i18n="cd.next">다음 판단</span><b>17:00</b><em>02:28:00</em></div>
+              <div class="hud hud-l"><span class="live"></span><b data-i18n="m.app">코인 전장 알림판</b><small data-i18n="d1.mode">내 가격 알림</small></div>
+              <div class="hud hud-c"><span data-i18n="d.hit">설정 가격 도달</span><b>SOL 124.10</b></div>
               <div class="hud hud-r"><span class="ok"></span><span data-i18n="d1.alert">알림 켬 · 중간 길이</span></div>
               <div class="pnl pl"><h5 data-i18n="m.title2">내 가격표</h5>
                 <table><tr><th></th><th data-i18n="d1.in">진입</th><th data-i18n="d1.tp">익절</th><th data-i18n="d1.sl">손절</th></tr>
                 <tr><td>BTC</td><td class="i">52,420</td><td class="g">53,900</td><td class="r">51,600</td></tr>
                 <tr><td>ETH</td><td class="i">1,580</td><td class="g">1,690</td><td class="r">1,540</td></tr></table></div>
               <div class="pnl pr"><h5 data-i18n="d2.recent">최근 알림</h5>
-                <ul><li><time>14:31</time><span data-i18n="d2.r1">BTC 진입가 1% 이내</span></li><li><time>11:05</time><span data-i18n="d2.r2">BTC 진입가 도달</span></li><li><time>09:00</time><span data-i18n="d2.r3">판단 시각 알림</span></li></ul></div>
+                <ul><li><time>14:31</time><span data-i18n="d2.r1">SOL 설정가 도달</span></li><li><time>11:05</time><span data-i18n="d2.r2">BTC 진입가 도달</span></li><li><time>09:00</time><span data-i18n="d2.r3">ETH 설정가 도달</span></li></ul></div>
               <div class="card" style="left:290px"><img src="img/gen_btc.png" alt=""><div><span class="nm">BTC</span><div class="px">52,800</div>
                 <div class="rows"><span><span data-i18n="m.c.left">진입까지</span><b class="i">−0.7%</b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="g">+2.1%</b></span><span><span data-i18n="d1.toSl">손절까지</span><b class="r">−2.3%</b></span></div></div></div>
               <div class="card" style="left:660px"><img src="img/gen_eth.png" alt=""><div><span class="nm">ETH</span><div class="px">1,605.4</div>
@@ -565,8 +484,6 @@ footer p{margin:0 0 6px}
                 <div class="d2head"><b>BTC</b><span data-i18n="d2.perp">USDT 무기한</span><strong>52,800</strong><em class="dn">−0.47%</em></div>
                 <div class="d2plot">
                   <svg viewBox="0 0 880 650" data-chart></svg>
-                  <span class="dl" style="left:73px">01:00 <span data-i18n="d2.dec">판단</span></span>
-                  <span class="dl" style="left:500px">09:00 <span data-i18n="d2.dec">판단</span></span>
                   <span class="lvl g" style="top:30px"><span data-i18n="m.tp">내 익절</span> 53,900</span>
                   <span class="lvl n" style="top:255px">52,800</span>
                   <span class="lvl i" style="top:332px"><span data-i18n="m.in">내 진입</span> 52,420</span>
@@ -585,7 +502,7 @@ footer p{margin:0 0 6px}
                   <div class="tg2"><span data-i18n="d2.tg">텔레그램</span><i class="sw"></i></div>
                   <div class="tg2"><span data-i18n="d2.dash">대시보드</span><i class="sw"></i></div></section>
                 <section><h5 data-i18n="d2.recent">최근 알림</h5>
-                  <ul class="rl"><li><time>14:31</time><span data-i18n="d2.r1">BTC 진입가 1% 이내</span></li><li><time>11:05</time><span data-i18n="d2.r2">BTC 진입가 도달</span></li><li><time>09:00</time><span data-i18n="d2.r3">판단 시각 알림</span></li></ul></section>
+                  <ul class="rl"><li><time>14:31</time><span data-i18n="d2.r1">SOL 설정가 도달</span></li><li><time>11:05</time><span data-i18n="d2.r2">BTC 진입가 도달</span></li><li><time>09:00</time><span data-i18n="d2.r3">ETH 설정가 도달</span></li></ul></section>
               </div>
             </div>
             <span class="glare"></span>
@@ -613,7 +530,7 @@ footer p{margin:0 0 6px}
                 <div class="cc" data-c="DOGE" data-p="0.1742" data-in="0.168" data-tp="0.185" data-sl="0.161" data-d="4" data-seed="53"><div class="ch"><img src="img/gen_doge.png" alt=""><div><b>DOGE</b><strong>0.1742</strong></div><span class="st" data-i18n="d3.wait">대기</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
                 <div class="cc" data-c="BNB" data-p="612.3" data-in="600" data-tp="640" data-sl="588" data-d="1" data-seed="67"><div class="ch"><img src="img/gen_bnb.png" alt=""><div><b>BNB</b><strong>612.3</strong></div><span class="st" data-i18n="d3.wait">대기</span></div><svg class="spk" viewBox="0 0 330 92" preserveAspectRatio="none"></svg><div class="trk"></div><div class="cf"><span><span data-i18n="m.c.left">진입까지</span><b class="e"></b></span><span><span data-i18n="d1.toTp">익절까지</span><b class="t"></b></span></div></div>
               </div>
-              <div class="d3foot"><span data-i18n="d.nextline">다음 판단 17:00 (2시간 28분 뒤)</span><span data-i18n="d3.today">오늘 받은 알림 7건</span></div>
+              <div class="d3foot"><span data-i18n="d.watch">내 설정 가격 감시 중</span><span data-i18n="d3.today">오늘 받은 알림 7건</span></div>
             </div>
             <span class="glare"></span>
           </div>
@@ -632,7 +549,7 @@ footer p{margin:0 0 6px}
                 <span class="day" data-i18n="d4.today">오늘</span>
                 <div class="bb"><em data-i18n="a.s">짧게</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.s.b">BTC 진입가 52,420 도달</span><time>11:05</time></p></div>
                 <div class="bb"><em data-i18n="a.m">중간</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.m.b">BTC 내 진입가 52,420 도달<br>현재 52,431<br>익절 53,900까지 +2.8%<br>손절 51,600까지 −1.6%</span><time>11:05</time></p></div>
-                <div class="bb"><em data-i18n="a.l">길게</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.l.b">BTC 내 진입가 52,420 도달<br>현재 52,431<br>익절 53,900까지 +2.8%<br>손절 51,600까지 −1.6%<br>최근 3분 체결: 매수 58%, 매도 42%<br>다음 방송 판단 17:00 (5시간 55분 뒤)</span><span class="ob" data-i18n="a.open">대시보드 열기</span><time>11:05</time></p></div>
+                <div class="bb"><em data-i18n="a.l">길게</em><p><span class="bt" data-i18n="a.bot">코인 전장 알림</span><span data-i18n="a.l.b">BTC 내 진입가 52,420 도달<br>현재 52,431<br>익절 53,900까지 +2.8%<br>손절 51,600까지 −1.6%</span><span class="ob" data-i18n="a.open">대시보드 열기</span><time>11:05</time></p></div>
               </div>
               <div class="tgin"><span class="menu" data-i18n="a.open">대시보드 열기</span><span class="field" data-i18n="d4.msg">메시지</span></div>
             </div>
@@ -654,7 +571,6 @@ footer p{margin:0 0 6px}
                 <div class="mc row"><img src="img/gen_xrp.png" alt=""><b>XRP</b><span class="px">0.8584</span><span class="d"><span data-i18n="m.c.left">진입까지</span> −2.1%</span></div>
                 <div class="mc row hit"><img src="img/gen_sol.png" alt=""><b>SOL</b><span class="px">124.10</span><span class="d" data-i18n="d3.hit">진입가 도달</span></div>
                 <div class="mc"><div class="prow2"><span data-i18n="m.len">알림 길이</span><div class="seg"><span data-i18n="a.s">짧게</span><span class="on" data-i18n="a.m">중간</span><span data-i18n="a.l">길게</span></div></div>
-                  <div class="prow2"><span data-i18n="m.rem">판단 시각 알림</span><i class="sw"></i></div>
                   <span class="btnlike" data-i18n="m.edit">가격 고치기</span></div>
               </div>
             </div>
@@ -669,39 +585,15 @@ footer p{margin:0 0 6px}
   </div>
 </section>
 
-<section class="sec" id="full">
+<section class="sec" id="news">
   <div class="wrap">
-    <h2 data-i18n="full.h">완전자동: 판단은 서버에서, 주문은 내 PC에서</h2>
-    <p class="sub" data-i18n="full.p">방송에서 운용 중인 자동매매 엔진이 정시에 판단하면, 결과(방향·투입 비율·레버리지·익절·손절)에만 서명을 붙여 중계 서버로 보냅니다. 내 PC의 실행기가 그 신호를 가져와 내 거래소 계정에 주문합니다. 판단 규칙과 근거는 보내지 않습니다.</p>
-    <ol class="flow">
-      <li><span class="side" data-i18n="f.ours">운영자 쪽</span><b><span class="n">1</span><span data-i18n="f1.t">운영자 엔진</span></b><span class="d" data-i18n="f1.d">판단 규칙은 이곳 밖으로 나가지 않습니다</span></li>
-      <li><span class="side" data-i18n="f.ours">운영자 쪽</span><b><span class="n">2</span><span data-i18n="f2.t">중계 서버</span></b><span class="d" data-i18n="f2.d">구독 확인과 신호 전달만 합니다. 전략 코드가 없습니다</span></li>
-      <li class="mine"><span class="side" data-i18n="f.mine">내 쪽</span><b><span class="n">3</span><span data-i18n="f3.t">내 PC 실행기</span></b><span class="d" data-i18n="f3.d">서명 확인, 내 한도 적용, 주문. 거래소 키는 여기에만 있습니다</span></li>
-      <li class="mine"><span class="side" data-i18n="f.mine">내 쪽</span><b><span class="n">4</span><span data-i18n="f4.t">내 거래소 계정</span></b><span class="d" data-i18n="f4.d">익절·손절 주문이 거래소에 걸려 있어 PC가 꺼져도 유지됩니다</span></li>
-    </ol>
-    <div class="two">
-      <div>
-        <h3 data-i18n="full.ctl.h">내가 정하는 것</h3>
-        <ul class="ctl">
-          <li data-i18n="ctl1">투입 비율 상한 (잔고 대비)</li>
-          <li data-i18n="ctl2">레버리지 상한</li>
-          <li data-i18n="ctl3">대상 코인</li>
-          <li data-i18n="ctl4">켜기와 끄기</li>
-          <li data-i18n="ctl5">'전부 정리' 버튼으로 내 포지션을 한 번에 정리</li>
-        </ul>
-      </div>
-      <div>
-        <h3 data-i18n="inst.h">설치는 두 가지 중에서 고릅니다</h3>
-        <table class="fee">
-          <thead><tr><th data-i18n="inst.c0">방법</th><th class="n" data-i18n="inst.c1">설치비 (1회)</th></tr></thead>
-          <tbody>
-            <tr><td data-i18n="inst.r1">원격 설치<small>화면 공유로 실행기를 설치하고, 한도 설정부터 첫 판단까지 함께 확인합니다</small></td><td class="n" data-i18n="inst.r1.p">700,000원</td></tr>
-            <tr><td data-i18n="inst.r2">대면 설치<small>만나서 내 PC에 직접 설치하고, 절전 끄기와 자동 시작까지 함께 설정합니다</small></td><td class="n" data-i18n="inst.r2.p">1,200,000원</td></tr>
-          </tbody>
-        </table>
-        <p class="fine" data-i18n="inst.n">어느 방법이든 거래소 API 키는 고객이 직접 발급하고 직접 입력합니다. 운영자는 키를 보거나 받지 않으며, 키를 넣는 동안에는 화면 공유를 잠시 끕니다. 월 구독료 100,000원은 설치비와 별도입니다.</p>
-      </div>
-    </div>
+    <h2 data-i18n="news.h">운영자 체결 소식</h2>
+    <p class="sub" data-i18n="news.p">BTC, ETH, XRP, SOL, DOGE, BNB 중 신청할 때 고른 1종의 소식을 받습니다. 운영자 본인 거래에서 포지션 청산이 끝난 뒤, 체결 시각과 결과를 사실 위주로 정리합니다. 같은 코인을 선택한 구독자에게는 같은 내용을 전합니다.</p>
+    <article class="news-example" aria-labelledby="news-example-title">
+      <p class="fine" data-i18n="news.example">기사 형식 예시 · 가상 기록</p>
+      <h3 id="news-example-title" data-i18n="news.example.h">BTC 포지션 청산 완료</h3>
+      <p data-i18n="news.example.p">운영자는 한국시간 14:10에 BTC 포지션 청산을 마쳤습니다. 이 기록은 전체 청산이 끝난 뒤 작성했습니다.</p>
+    </article>
   </div>
 </section>
 
@@ -711,17 +603,13 @@ footer p{margin:0 0 6px}
     <ul class="risk">
       <li data-i18n="risk1">무기한 선물과 레버리지 거래는 짧은 시간에 큰 손실이 날 수 있고, 넣은 돈을 모두 잃을 수 있습니다.</li>
       <li data-i18n="risk2">수익을 보장하지 않습니다. 방송과 과거 기록은 앞으로의 결과를 뜻하지 않습니다.</li>
-      <li data-i18n="risk3">내 결과는 체결 가격, 수수료, 잔고 크기, 주문 시각 차이 때문에 방송 기록과 다릅니다.</li>
       <li data-i18n="risk4">거주 국가에서 가상자산 파생상품 거래와 해당 거래소 이용이 허용되는지는 본인이 확인해야 하며, 허용되지 않으면 이용할 수 없습니다.</li>
       <li data-i18n="risk5">만 19세 이상만 신청할 수 있습니다.</li>
     </ul>
     <h3 data-i18n="faq.h">자주 묻는 질문</h3>
-    <details><summary data-i18n="q1">PC가 꺼져 있으면 어떻게 되나요?</summary><p data-i18n="a1">새로 진입하지 않습니다. 이미 거래소에 걸어 둔 익절·손절 주문은 그대로 남습니다.</p></details>
-    <details><summary data-i18n="q2">반자동도 PC를 켜 둬야 하나요?</summary><p data-i18n="a2">아니요. 가격 감시와 알림은 서버가 합니다. 휴대폰에 텔레그램만 있으면 됩니다.</p></details>
-    <details><summary data-i18n="q3">방송에서 판단을 다 보여 주는데 구독이 왜 필요한가요?</summary><p data-i18n="a3">방송은 누구나 볼 수 있습니다. 완전자동은 새벽 01시 판단처럼 사람이 직접 지키기 어려운 시각의 주문을 대신 실행합니다.</p></details>
-    <details><summary data-i18n="q4">어느 거래소를 쓰나요?</summary><p data-i18n="a4">본인 명의 거래소 계정을 씁니다. 지원 거래소 목록은 출시 때 사전 신청자에게 먼저 알려 드립니다.</p></details>
-    <details><summary data-i18n="q5">받은 신호를 다른 사람과 나눠도 되나요?</summary><p data-i18n="a5">안 됩니다. 신호는 이용자마다 아주 조금씩 다를 수 있어, 밖으로 퍼지면 누구 것인지 알 수 있습니다. 어기면 이용이 해지될 수 있습니다.</p></details>
-    <details><summary data-i18n="q6">구독을 멈추면 어떻게 되나요?</summary><p data-i18n="a6">다음 판단부터 신호가 오지 않아 새로 진입하지 않습니다. 이미 거래소에 걸어 둔 익절·손절 주문은 남아 있으니, 남은 포지션은 직접 관리하거나 실행기의 '전부 정리' 버튼으로 정리하면 됩니다. 반자동은 알림이 멈춥니다.</p></details>
+    <details><summary data-i18n="q1">알림 가격은 누가 정하나요?</summary><p data-i18n="a1">본인이 직접 설정합니다. 가격 도달 알림을 본 뒤 거래 여부와 주문도 본인이 결정합니다.</p></details>
+    <details><summary data-i18n="q2">코인 1종 선택은 어디에 적용되나요?</summary><p data-i18n="a2">운영자 체결 소식에만 적용됩니다. 가격 알림은 대시보드에서 코인별로 설정합니다.</p></details>
+    <details><summary data-i18n="q3">체결 소식에는 어떤 내용이 오나요?</summary><p data-i18n="a3">운영자가 본인 포지션을 전부 청산한 뒤 해당 거래의 기록을 전합니다. 향후 매매 시점이나 가격을 권유하지 않습니다.</p></details>
   </div>
 </section>
 
@@ -729,14 +617,24 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <h2 data-i18n="ap.h">사전 신청</h2>
     <p class="sub" data-i18n="ap.p">출시 소식은 이메일로 알려 드립니다. 지금은 결제를 받지 않습니다.</p>
-    <div class="tgcta">
-      <p data-i18n="ap.s1">아래 버튼을 누르거나 메일 주소로 '사전 신청'이라고 보내 주시면 됩니다. 관심 있는 상품(반자동·완전자동)을 함께 적어 주세요.</p>
-      <p data-i18n="ap.s2">출시 일정과 가입 방법은 보내 주신 메일로 안내합니다. 받은 메일 주소는 출시 안내에만 쓰고, 지워 달라고 하시면 바로 지웁니다.</p>
-      <a class="btn tgbtn" id="tgBtn" href="mailto:shinsenseang@gmail.com?subject=%5B%EC%BD%94%EC%9D%B8%20%EC%A0%84%EC%9E%A5%20LIVE%5D%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7l6.6 4.4L18.6 7H5.4z"/></svg><span data-i18n="ap.mail">메일로 사전 신청</span></a>
-      <p class="fine"><span data-i18n="ap.addr">받는 메일 주소</span>: <a href="mailto:shinsenseang@gmail.com">shinsenseang@gmail.com</a></p>
+    <form class="apply-form" id="applyForm" action="mailto:shinsenseang@gmail.com">
+      <label for="newsCoin" data-i18n="ap.coin">소식을 받을 코인 1종</label>
+      <select id="newsCoin" name="coin" required>
+        <option value="" disabled selected data-i18n="ap.choose">코인을 선택하세요</option>
+        <option value="BTC">BTC</option>
+        <option value="ETH">ETH</option>
+        <option value="XRP">XRP</option>
+        <option value="SOL">SOL</option>
+        <option value="DOGE">DOGE</option>
+        <option value="BNB">BNB</option>
+      </select>
+      <button type="submit" class="btn" aria-describedby="applyHelp"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7l6.6 4.4L18.6 7H5.4z"/></svg><span data-i18n="ap.mail">신청 이메일 작성</span></button>
+      <p class="fine" id="applyHelp" data-i18n="ap.s1">이메일 앱이 열리면 선택한 코인이 적힌 메일을 직접 보내 주세요. 메일을 따로 작성하는 경우에도 코인 1종을 적어 주세요.</p>
+      <p class="fine"><span data-i18n="ap.addr">받는 메일 주소</span> <a href="mailto:shinsenseang@gmail.com">shinsenseang@gmail.com</a></p>
+      <p class="fine" data-i18n="ap.s2">받은 메일 주소는 출시 안내에 사용하며, 삭제를 요청하면 지웁니다.</p>
       <p class="fine" data-i18n="ap.s3">운영자가 먼저 개인 메시지로 연락하거나 입금을 요구하지 않습니다. 그런 연락은 사칭입니다.</p>
       <p class="fine" data-i18n="ap.age">만 19세 이상만 신청할 수 있습니다.</p>
-    </div>
+    </form>
   </div>
 </section>
 </main>
@@ -752,9 +650,6 @@ footer p{margin:0 0 6px}
 <script>
 (function(){
 "use strict";
-/* ===== 사전 신청 메일 주소 (바꾸면 여기와 HTML 사전 신청 버튼·주소 두 곳) ===== */
-var APPLY_EMAIL = "shinsenseang@gmail.com";
-
 /* ===== 대시보드 예시 화면: 그리기 · 미리보기 복제 · 크기 맞춤 · 탭 ===== */
 function rng(seed){ var s = seed >>> 0; return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function fmtN(v, d){ return v.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
@@ -770,7 +665,6 @@ function signPct(x){ return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + "%
   for (p = PMIN; p <= PMAX; p += 500){ y = Y(p).toFixed(1); g.push('<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#EEF0F3"/><text x="'+(W+8)+'" y="'+(+y+4)+'" font-size="12" fill="#8A909C">'+fmtN(p,0)+'</text>'); }
   g.push('<rect x="0" y="'+Y(53900)+'" width="'+W+'" height="'+(Y(52420)-Y(53900))+'" fill="#1B8A5A" opacity=".06"/>');
   g.push('<rect x="0" y="'+Y(52420)+'" width="'+W+'" height="'+(Y(51600)-Y(52420))+'" fill="#C8202A" opacity=".05"/>');
-  [5, 37].forEach(function(k){ var x = (k + .5) * cw; g.push('<line x1="'+x+'" x2="'+x+'" y1="22" y2="'+(TOP+H)+'" stroke="#E0B53C" stroke-dasharray="3 4"/>'); });
   for (i = 0; i < N; i++){
     var c = i === N - 1 ? 52800 : target(i) + (r() - .5) * 90;
     var hi = Math.max(o, c) + 15 + r() * 55, lo = Math.min(o, c) - 15 - r() * 55;
@@ -848,37 +742,32 @@ tabs.forEach(function(t, i){
     e.preventDefault(); showView(tabs[(j + tabs.length) % tabs.length].getAttribute("data-v"), true);
   });
 });
-var tgBtn = document.getElementById("tgBtn");
-if (tgBtn){ tgBtn.addEventListener("click", function(){ var l = (document.documentElement.lang || "ko").slice(0, 2); var sub = {ko:"[코인 전장 LIVE] 사전 신청", en:"[Coin Battle LIVE] Pre-register", ja:"[Coin Battle LIVE] 事前登録", zh:"[Coin Battle LIVE] 预约登记"}[l] || "[Coin Battle LIVE] Pre-register"; tgBtn.href = "mailto:" + APPLY_EMAIL + "?subject=" + encodeURIComponent(sub); }); }
-
 var T = {
 en:{
  "ap.addr":"Email",
- "ap.mail":"Pre-register by email",
+ "ap.mail":"Compose registration email",
  "ap.s3":"We never message you first or ask for money in a private message. Anyone who does is an impersonator.",
- "ap.s2":"We'll reply by email with launch dates and how to sign up. Your email address is used only for launch news and deleted whenever you ask.",
- "ap.s1":"Tap the button below or email the address with \"pre-register\". Please mention which plan interests you (semi-auto or full auto).",
+ "ap.s2":"We use your email address for launch updates and delete it upon request.",
+ "ap.s1":"When your email app opens, send the draft containing your chosen coin. If you write your own email, include one coin.",
  "d4.close":"Close",
  "d4.msg":"Message",
  "d4.today":"Today",
  "d4.bot":"bot",
- "d.nextline":"Next decision 17:00 KST (in 2h 28m)",
  "d3.today":"7 alerts today",
  "d3.hit":"Entry hit",
  "d3.near":"Near entry",
  "d3.wait":"Waiting",
  "d3.coins":"6 coins",
  "d3.title":"Control room",
- "d2.r3":"Decision-time reminder",
+ "d2.r3":"ETH hit the set price",
  "d2.r2":"BTC hit entry",
- "d2.r1":"BTC within 1% of entry",
+ "d2.r1":"SOL hit the set price",
  "d2.recent":"Recent alerts",
  "d2.dash":"Dashboard",
  "d2.tg":"Telegram",
  "d2.where":"Send alerts to",
  "d2.set":"My settings",
  "d2.mark":"alert",
- "d2.dec":"decision",
  "d2.tf3":"4h",
  "d2.tf2":"1h",
  "d2.tf1":"15m",
@@ -892,7 +781,7 @@ en:{
  "d1.wall":"Castle wall",
  "d1.base":"Enemy base",
  "d1.alert":"Alerts on · medium",
- "d1.mode":"Semi-auto · watching my prices",
+ "d1.mode":"My price alerts",
  "d.c4":"Phone: alerts arrive on Telegram in short, medium or long form, and a button in the same chat opens the dashboard.",
  "d.c3":"Control room: many coins on one screen. A card's border changes color as the price nears your entry.",
  "d.c2":"Chart: your entry, take-profit and stop-loss lines on a candlestick chart, with a marker wherever the price touched them.",
@@ -902,114 +791,88 @@ en:{
  "d.t2":"Chart",
  "d.t1":"Battlefield",
  "d.tabs":"Dashboard styles",
- "meta.title":"Crypto Battle LIVE | Semi-auto and Full-auto pre-registration",
- "meta.desc":"Two ways to use the Crypto Battle LIVE trading bot with your own exchange account. Semi-auto ₩10,000 a month. Full-auto ₩100,000 a month plus a one-time setup fee. Launching soon, pre-registration open.",
+ "meta.title":"Crypto Battle LIVE | Price alerts and operator trade news",
+ "meta.desc":"Get alerts at prices you set and operator trade news for one of six coins. ₩30,000/month plus a one-time setup fee. Pre-registration is open.",
  "brand":"Crypto Battle LIVE",
- "nav.compare":"Compare","nav.apply":"Pre-register",
+ "nav.compare":"Pricing","nav.apply":"Pre-register",
  "hero.status":"Launching soon. Pre-registration only for now.",
- "hero.h1":"The battle is on stream.<br>Your account, your way.",
- "hero.lead":"If you've watched the bot on Crypto Battle LIVE make its calls every day at 01:00, 09:00 and 17:00 Korea time, there are two ways to use it with your own exchange account.",
- "p.semi":"Semi-auto","p.full":"Full-auto",
- "hero.semi.price":"₩10,000 a month<small>about US$7</small>",
- "hero.semi.desc":"Set entry and exit prices for each coin and we alert you when the price reaches them. You place the orders.",
- "hero.full.price":"₩100,000 a month<small>about US$73, plus setup: remote ₩700,000 or in person ₩1,200,000</small>",
- "hero.full.desc":"An executor on your PC receives the scheduled signals and places orders in your exchange account.",
- "cta.apply":"Pre-register","cta.compare":"Compare the two in detail",
+ "hero.h1":"Price alerts you set.<br>Trade news from the operator.",
+ "hero.lead":"Get an alert when the market reaches your chosen price. Pick one coin and receive updates about the operator’s own trades after each position has been fully closed.",
+ "cta.apply":"Pre-register","cta.compare":"View pricing",
  "hero.alt":"Battlefield background art from the Crypto Battle LIVE stream",
- "cd.next":"Next decision","cd.left":"left","cd.kst":"KST","cd.mine":"your time",
  "hero.cap":"Background art from the Crypto Battle LIVE stream",
- "cue.h":"Three decisions a day, at fixed times",
- "cue.p":"Decisions happen at 01:00, 09:00 and 17:00 Korea time (KST). Here is what happens on the stream and in each product around every decision, in order.",
- "cue.c0":"When","cue.c1":"Stream",
- "cue.r1.t":"5 min before","cue.r1.a":"Countdown starts","cue.r1.b":"Decision-time reminder (if turned on)","cue.r1.c":"The executor connects to the relay server and checks your subscription",
- "cue.r2.t":"On the hour","cue.r2.a":"Results announced for each coin","cue.r2.b":"Check the results on the stream","cue.r2.c":"Receives a signed signal, verifies it, then orders within the limits you set",
- "cue.r3.t":"Right after the order","cue.r3.a":"Entry, take-profit and stop-loss drawn on the battlefield","cue.r3.c":"Places take-profit and stop-loss orders on the exchange right away. They stay even if your PC turns off",
- "cue.r4.t":"Between decisions","cue.r4.a":"24-hour battlefield stream","cue.r4.b":"Alert when the price reaches your entry or exit","cue.r4.c":"Alert when the take-profit or stop-loss on the exchange fills",
- "cue.r5.t":"If no signal arrives","cue.r5.c":"No new entry",
- "na":"Not applicable",
- "cmp.h":"Compare the two","cmp.p":"The biggest difference is who decides and who places the order.","cmp.item":"Item",
- "cmp.price":"Price",
- "cmp.price.a":"<strong>₩10,000 a month</strong>about US$7",
- "cmp.price.b":"<strong>₩100,000 a month</strong>about US$73, plus a one-time setup fee: remote ₩700,000 (about US$510) or in person ₩1,200,000 (about US$880)<span class=\"note\">When your subscription ends, signals stop from the next decision. Take-profit and stop-loss orders already on the exchange stay in place.</span>",
- "cmp.decide":"Who decides","cmp.decide.a":"You. Set entry and exit prices for each coin in advance","cmp.decide.b":"The operator's trading engine decides on schedule",
- "cmp.order":"Who places orders","cmp.order.a":"You, by hand","cmp.order.b":"The executor on your PC, automatically",
- "cmp.key":"Exchange API key","cmp.key.a":"Not needed","cmp.key.b":"Stored only on your PC, with withdrawals off and IP restriction on. Never sent to us",
- "cmp.install":"Install","cmp.install.a":"Nothing to install. The web app opens inside Telegram and can be added to your phone's home screen","cmp.install.b":"We install the executor for Windows or Mac, remotely or in person. Your PC must be on at decision times",
- "cmp.alert":"Alerts","cmp.alert.a":"Telegram or dashboard, in short, medium or long format","cmp.alert.b":"Semi-auto alerts plus order, fill and exit alerts",
- "cmp.login":"Sign-in","cmp.login.a":"With your Telegram account (no password)","cmp.login.b":"Telegram account plus an access key for one device",
- "cmp.dash":"Dashboards","cmp.dash.a":"Choose from several layouts","cmp.dash.b":"Same as semi-auto",
- "semi.h":"Semi-auto: we watch your prices for you",
- "semi.p":"Write down entry and exit (take-profit and stop-loss) prices for each coin. Our server watches the market around the clock and alerts you the moment the price touches them. It never connects to your exchange account, so no API key is needed.",
+ "cmp.h":"Pricing","cmp.p":"The monthly subscription includes price alerts and operator trade news. The setup fee is charged once, based on your choice of remote or in-person setup.","cmp.item":"Item",
+ "cmp.price":"Fee",
+ "semi.h":"Get an alert at the price you set",
+ "semi.p":"Set your own alert prices for each coin. You’ll receive an alert when the market reaches a price you set. You decide whether to trade and place any orders yourself. The service requires no exchange API key.",
  "semi.dash.h":"Four dashboard styles to choose from",
  "m.tp":"My take-profit","m.now":"Now","m.in":"My entry","m.sl":"My stop-loss",
  "m.title2":"My price list","m.c.left":"To entry",
  "semi.mocknote":"Example screens. Numbers are for illustration and are not live prices.",
- "m.app":"Crypto Battle alerts","m.len":"Alert length","m.rem":"Decision-time reminder","m.edit":"Edit prices",
+ "m.app":"Crypto Battle alerts","m.len":"Alert length","m.edit":"Edit prices",
  "a.s":"Short","a.m":"Medium","a.l":"Long","a.bot":"Crypto Battle alerts",
  "a.s.b":"BTC hit entry 52,420",
  "a.m.b":"BTC hit your entry 52,420<br>Now 52,431<br>Take-profit 53,900: +2.8% away<br>Stop-loss 51,600: −1.6% away",
- "a.l.b":"BTC hit your entry 52,420<br>Now 52,431<br>Take-profit 53,900: +2.8% away<br>Stop-loss 51,600: −1.6% away<br>Trades in the last 3 min: 58% buys, 42% sells<br>Next stream decision 17:00 KST (in 5h 55m)",
+ "a.l.b":"BTC reached my entry of 52,420<br>Current 52,431<br>+2.8% to my take-profit at 53,900<br>−1.6% to my stop-loss at 51,600",
  "a.open":"Open dashboard",
- "full.h":"Full-auto: decisions on our server, orders on your PC",
- "full.p":"When the trading engine you see on the stream makes a scheduled decision, only the result (direction, position size, leverage, take-profit, stop-loss) is signed and sent to the relay server. The executor on your PC fetches it and places the orders in your exchange account. The rules and reasons behind the decision are never sent.",
- "f.ours":"Operator side","f.mine":"Your side",
- "f1.t":"Operator engine","f1.d":"The decision rules never leave here",
- "f2.t":"Relay server","f2.d":"Only checks subscriptions and passes signals on. No strategy code",
- "f3.t":"Executor on your PC","f3.d":"Verifies the signature, applies your limits, places orders. Your exchange key lives only here",
- "f4.t":"Your exchange account","f4.d":"Take-profit and stop-loss orders sit on the exchange, so they stay even if your PC is off",
- "full.ctl.h":"What you control",
- "ctl1":"Maximum position size (share of balance)","ctl2":"Maximum leverage","ctl3":"Which coins","ctl4":"On and off","ctl5":"A 'Close everything' button that closes your positions at once",
- "inst.h":"Two ways to set up",
- "inst.c0":"Method","inst.c1":"Setup fee (one-time)",
- "inst.r1":"Remote setup<small>We install the executor over screen sharing, then set your limits and check the first decision together</small>","inst.r1.p":"₩700,000",
- "inst.r2":"In-person setup<small>We meet and install it on your PC, including turning off sleep and setting auto-start</small>","inst.r2.p":"₩1,200,000",
- "inst.n":"Either way, you create and enter your exchange API key yourself. We never see or receive it, and screen sharing is paused while you enter it. The ₩100,000 monthly subscription is separate from the setup fee.",
  "risk.h":"Read this first",
  "risk1":"Perpetual futures and leveraged trading can lose a lot in a short time, including everything you put in.",
  "risk2":"No profit is guaranteed. The stream and past records do not predict future results.",
- "risk3":"Your results will differ from the stream because of fill prices, fees, balance size and order timing.",
  "risk4":"You must check whether crypto derivatives trading and your exchange are allowed where you live. If they are not, you cannot use this service.",
  "risk5":"You must be 19 or older to register.",
  "faq.h":"Frequently asked questions",
- "q1":"What happens if my PC is off?","a1":"No new entries are made. Take-profit and stop-loss orders already on the exchange stay in place.",
- "q2":"Does semi-auto need my PC to be on?","a2":"No. Our server does the price watching and alerting. Telegram on your phone is enough.",
- "q3":"The stream shows every decision. Why subscribe?","a3":"Anyone can watch the stream. Full-auto places the orders for you at times that are hard to keep yourself, like the 01:00 decision.",
- "q4":"Which exchange does it use?","a4":"Your own exchange account. The list of supported exchanges goes to pre-registrants first at launch.",
- "q5":"Can I share the signals I receive?","a5":"No. Signals can differ very slightly between users, so a leak can be traced back. Sharing can end your subscription.",
- "q6":"What happens if I stop subscribing?","a6":"From the next decision no signals arrive, so no new entries are made. Take-profit and stop-loss orders already on the exchange remain, so manage any open positions yourself or close them with the executor's 'Close everything' button. Semi-auto alerts simply stop.",
+ "q1":"Who sets the alert price?","a1":"You set the price yourself. After receiving an alert, you decide whether to trade and place any orders yourself.",
+ "q2":"What does my one-coin choice apply to?","a2":"It applies to operator trade news. You can set price alerts for each coin in the dashboard.",
+ "q3":"What is in the trade news?","a3":"The report covers the operator’s own trade after the entire position has been closed. It contains no recommendations on when or at what price to trade.",
  "ap.h":"Pre-register","ap.p":"Launch news goes out by email. No payment is taken now.",
- 
  "ap.age":"You must be 19 or older.",
- 
- "ft.1":"Crypto Battle LIVE is run by AutoFutures, a solo developer.","ft.2":"This page does not recommend any investment."
+ "ft.1":"Crypto Battle LIVE is run by AutoFutures, a solo developer.","ft.2":"This page does not recommend any investment.",
+ "hero.plan":"Monthly fee",
+ "price.month":"₩30,000",
+ "hero.plan.desc":"Price alerts and operator trade news for one coin",
+ "hero.setup":"Setup fee",
+ "hero.setup.price":"Remote ₩300,000 · In person ₩1,000,000",
+ "hero.setup.desc":"We help you set up the price alert service.",
+ "price.remote.label":"Remote setup (one-time)",
+ "price.remote":"₩300,000",
+ "price.inperson.label":"In-person setup (one-time)",
+ "price.inperson":"₩1,000,000",
+ "d.hit":"Target price reached",
+ "d.watch":"Monitoring my prices",
+ "news.h":"Operator trade news",
+ "news.p":"At sign-up, choose one of BTC, ETH, XRP, SOL, DOGE, or BNB. After the operator has fully closed a position in that coin, we report the execution time and outcome. Subscribers who choose the same coin receive the same report.",
+ "news.example":"Sample report · fictional trade",
+ "news.example.h":"BTC position fully closed",
+ "news.example.p":"The operator closed the entire BTC position at 14:10 Korea time. This report was written after the position had been fully closed.",
+ "ap.coin":"Coin for trade news",
+ "ap.choose":"Select a coin",
+ "ap.subject":"[Crypto Battle LIVE] Pre-registration"
 },
 ja:{
  "ap.addr":"送信先メール",
- "ap.mail":"メールで事前登録",
+ "ap.mail":"事前登録メールを作成",
  "ap.s3":"運営者から個別メッセージで先に連絡したり、入金を求めたりすることはありません。そのような連絡はなりすましです。",
- "ap.s2":"公開日程と申込方法は、いただいたメールにご案内します。メールアドレスは公開のお知らせにのみ使い、削除のご依頼があればすぐに削除します。",
- "ap.s1":"下のボタンを押すか、メールアドレスに「事前登録」と送ってください。気になるプラン（半自動・全自動）もお書きください。",
+ "ap.s2":"メールアドレスはサービス開始のご案内に使用し、ご希望があれば削除します。",
+ "ap.s1":"メールアプリが開いたら、選んだ銘柄が記載されたメールを送信してください。ご自身で作成する場合も、希望する1銘柄を記載してください。",
  "d4.close":"閉じる",
  "d4.msg":"メッセージ",
  "d4.today":"今日",
  "d4.bot":"ボット",
- "d.nextline":"次の判断 17:00 KST(2時間28分後)",
  "d3.today":"本日の通知 7件",
  "d3.hit":"エントリー到達",
  "d3.near":"エントリー間近",
  "d3.wait":"待機",
  "d3.coins":"コイン6種",
  "d3.title":"管制盤",
- "d2.r3":"判断時刻のお知らせ",
+ "d2.r3":"ETHが設定価格に到達",
  "d2.r2":"BTC エントリー価格に到達",
- "d2.r1":"BTC エントリーまで1%以内",
+ "d2.r1":"SOLが設定価格に到達",
  "d2.recent":"最近の通知",
  "d2.dash":"ダッシュボード",
  "d2.tg":"Telegram",
  "d2.where":"通知先",
  "d2.set":"マイ設定",
  "d2.mark":"通知",
- "d2.dec":"判断",
  "d2.tf3":"4時間",
  "d2.tf2":"1時間",
  "d2.tf1":"15分",
@@ -1023,7 +886,7 @@ ja:{
  "d1.wall":"城壁",
  "d1.base":"敵の本陣",
  "d1.alert":"通知オン・中くらい",
- "d1.mode":"半自動・自分の価格を監視",
+ "d1.mode":"自分の価格アラート",
  "d.c4":"スマホ型:通知は Telegram に届き(長さは短い・中くらい・長い)、同じトークのボタンでダッシュボードを開きます。",
  "d.c3":"管制盤型:複数のコインを1画面で見られます。価格がエントリー価格に近づくと、カードの枠の色が変わります。",
  "d.c2":"チャート型:ローソク足チャートにエントリー・利確・損切りの線を引き、価格が触れた場所に通知の印を残します。",
@@ -1033,114 +896,88 @@ ja:{
  "d.t2":"チャート型",
  "d.t1":"戦場型",
  "d.tabs":"ダッシュボードの種類",
- "meta.title":"Crypto Battle LIVE | 半自動・全自動 事前登録",
- "meta.desc":"Crypto Battle LIVE の自動売買を自分の取引所口座で使う2つの方法。半自動 月 ₩10,000、全自動 月 ₩100,000+初回設置費。近日公開、事前登録受付中。",
+ "meta.title":"Crypto Battle LIVE | 価格アラートと運営者の取引ニュース",
+ "meta.desc":"自分で設定した価格のアラートと、6銘柄から選んだ1銘柄の運営者の取引ニュース。月額₩30,000、初回設定費別。事前登録受付中。",
  "brand":"Crypto Battle LIVE",
- "nav.compare":"比較","nav.apply":"事前登録",
+ "nav.compare":"料金","nav.apply":"事前登録",
  "hero.status":"近日公開。現在は事前登録のみ受け付けています。",
- "hero.h1":"戦場は配信で、<br>口座は自分のやり方で。",
- "hero.lead":"Crypto Battle LIVE で毎日 韓国時間 01時・09時・17時に判断する自動売買をご覧になった方へ。自分の取引所口座で使う方法は2つあります。",
- "p.semi":"半自動","p.full":"全自動",
- "hero.semi.price":"月 ₩10,000<small>約 US$7</small>",
- "hero.semi.desc":"コインごとに決めたエントリー・決済価格に届いたらお知らせします。注文はご自身で行います。",
- "hero.full.price":"月 ₩100,000<small>約 US$73、設置費は別途:リモート ₩700,000、対面 ₩1,200,000</small>",
- "hero.full.desc":"定時判断のシグナルをあなたのPCの実行プログラムが受け取り、あなたの取引所口座で注文します。",
- "cta.apply":"事前登録する","cta.compare":"2つを詳しく比較",
+ "hero.h1":"自分で決める価格アラート。<br>運営者の取引ニュース。",
+ "hero.lead":"設定した価格に達すると通知されます。選んだ1銘柄について、運営者自身のポジションがすべて決済された後に取引の記録をお届けします。",
+ "cta.apply":"事前登録する","cta.compare":"料金を見る",
  "hero.alt":"Crypto Battle LIVE 配信の戦場背景イラスト",
- "cd.next":"次の判断","cd.left":"残り","cd.kst":"韓国時間","cd.mine":"あなたの時刻",
  "hero.cap":"Crypto Battle LIVE 配信の背景イラスト",
- "cue.h":"1日3回、決まった時刻に判断します",
- "cue.p":"判断時刻は韓国時間(KST)の 01:00、09:00、17:00 です。判断の前後に配信と2つの商品で起きることを、時間順にまとめました。",
- "cue.c0":"タイミング","cue.c1":"配信",
- "cue.r1.t":"判断5分前","cue.r1.a":"カウントダウン開始","cue.r1.b":"判断時刻のお知らせ(オンの場合)","cue.r1.c":"実行プログラムが中継サーバーに接続し、契約状態を確認します",
- "cue.r2.t":"定刻","cue.r2.a":"コインごとの判断結果を発表","cue.r2.b":"判断結果は配信で確認","cue.r2.c":"署名付きシグナルを受け取って確認し、設定した上限の範囲で注文します",
- "cue.r3.t":"注文直後","cue.r3.a":"戦場にエントリー・利確・損切りを表示","cue.r3.c":"利確・損切り注文をすぐ取引所に置きます。PCの電源が切れても残ります",
- "cue.r4.t":"判断と判断の間","cue.r4.a":"24時間の戦場配信","cue.r4.b":"設定したエントリー・決済価格に届いたら通知","cue.r4.c":"取引所に置いた利確・損切りが約定したら通知",
- "cue.r5.t":"シグナルが届かないとき","cue.r5.c":"新規エントリーしません",
- "na":"該当なし",
- "cmp.h":"2つの比較","cmp.p":"いちばんの違いは、誰が判断し、誰が注文するかです。","cmp.item":"項目",
- "cmp.price":"価格",
- "cmp.price.a":"<strong>月 ₩10,000</strong>約 US$7",
- "cmp.price.b":"<strong>月 ₩100,000</strong>約 US$73、設置費は別途(1回):リモート ₩700,000(約 US$510)、対面 ₩1,200,000(約 US$880)<span class=\"note\">契約が終わると、次の判断からシグナルが止まります。取引所に置いた利確・損切り注文はそのまま残ります。</span>",
- "cmp.decide":"判断する人","cmp.decide.a":"あなた。コインごとにエントリー・決済価格を事前に設定します","cmp.decide.b":"運営者サーバーの自動売買エンジンが定時に判断します",
- "cmp.order":"注文する人","cmp.order.a":"あなたが手動で","cmp.order.b":"あなたのPCの実行プログラムが自動で",
- "cmp.key":"取引所APIキー","cmp.key.a":"不要です","cmp.key.b":"あなたのPCにのみ保存します。出金権限はオフ、IP制限をかけ、運営者には送りません",
- "cmp.install":"インストール","cmp.install.a":"不要です。WebアプリがTelegram内で開き、スマホのホーム画面に追加できます","cmp.install.b":"Windows・Mac用の実行プログラムを、リモートまたは対面で設置します。判断時刻にPCの電源が入っている必要があります",
- "cmp.alert":"通知","cmp.alert.a":"Telegram またはダッシュボード。長さは短い・中くらい・長いから選べます","cmp.alert.b":"半自動の通知に加えて、注文・約定・決済の通知",
- "cmp.login":"ログイン","cmp.login.a":"Telegram アカウントで(パスワードなし)","cmp.login.b":"Telegram アカウントと端末1台用のアクセスキー",
- "cmp.dash":"ダッシュボード","cmp.dash.a":"複数のレイアウトから選べます","cmp.dash.b":"半自動と同じです",
- "semi.h":"半自動:決めた価格を代わりに見張ります",
- "semi.p":"コインごとにエントリー価格と決済(利確・損切り)価格を書いておくと、サーバーが24時間相場を見て、届いた瞬間にお知らせします。取引所口座には接続しないので、APIキーも不要です。",
+ "cmp.h":"ご利用料金","cmp.p":"月額料金には価格アラートと運営者の取引ニュースが含まれます。初回設定はリモートか対面を選べます。設定費は一度だけかかります。","cmp.item":"項目",
+ "cmp.price":"料金",
+ "semi.h":"設定した価格に達したら通知します",
+ "semi.p":"銘柄ごとに通知価格をご自身で設定してください。相場がその価格に達すると通知されます。取引の判断と注文はご自身で行います。取引所のAPIキーは不要です。",
  "semi.dash.h":"ダッシュボードは4種類から選べます",
  "m.tp":"利確","m.now":"現在","m.in":"エントリー","m.sl":"損切り",
  "m.title2":"マイ価格表","m.c.left":"エントリーまで",
  "semi.mocknote":"画面は例です。数字は説明用で、実際の相場ではありません。",
- "m.app":"Crypto Battle 通知","m.len":"通知の長さ","m.rem":"判断時刻のお知らせ","m.edit":"価格を編集",
+ "m.app":"Crypto Battle 通知","m.len":"通知の長さ","m.edit":"価格を編集",
  "a.s":"短い","a.m":"中くらい","a.l":"長い","a.bot":"Crypto Battle 通知",
  "a.s.b":"BTC エントリー価格 52,420 到達",
  "a.m.b":"BTC 設定したエントリー価格 52,420 に到達<br>現在 52,431<br>利確 53,900 まで +2.8%<br>損切り 51,600 まで −1.6%",
- "a.l.b":"BTC 設定したエントリー価格 52,420 に到達<br>現在 52,431<br>利確 53,900 まで +2.8%<br>損切り 51,600 まで −1.6%<br>直近3分の約定:買い 58%、売り 42%<br>次の配信判断 17:00 KST(5時間55分後)",
+ "a.l.b":"BTCが設定したエントリー価格52,420に到達<br>現在値 52,431<br>自分の利確価格53,900まで +2.8%<br>自分の損切り価格51,600まで −1.6%",
  "a.open":"ダッシュボードを開く",
- "full.h":"全自動:判断はサーバーで、注文はあなたのPCで",
- "full.p":"配信で動いている自動売買エンジンが定時に判断すると、結果(方向・投入比率・レバレッジ・利確・損切り)だけに署名を付けて中継サーバーへ送ります。あなたのPCの実行プログラムがそれを取りに行き、あなたの取引所口座で注文します。判断のルールや根拠は送りません。",
- "f.ours":"運営者側","f.mine":"あなた側",
- "f1.t":"運営者エンジン","f1.d":"判断ルールはここから外に出ません",
- "f2.t":"中継サーバー","f2.d":"契約確認とシグナルの受け渡しだけを行います。戦略コードはありません",
- "f3.t":"あなたのPCの実行プログラム","f3.d":"署名の確認、上限の適用、注文。取引所キーはここにだけあります",
- "f4.t":"あなたの取引所口座","f4.d":"利確・損切り注文は取引所に置かれるので、PCが切れても残ります",
- "full.ctl.h":"あなたが決めること",
- "ctl1":"投入比率の上限(残高に対して)","ctl2":"レバレッジの上限","ctl3":"対象コイン","ctl4":"オンとオフ","ctl5":"「すべて決済」ボタンでポジションを一度に決済",
- "inst.h":"設置方法は2つから選べます",
- "inst.c0":"方法","inst.c1":"設置費(1回)",
- "inst.r1":"リモート設置<small>画面共有で実行プログラムを設置し、上限の設定から最初の判断まで一緒に確認します</small>","inst.r1.p":"₩700,000",
- "inst.r2":"対面設置<small>お会いしてPCに直接設置し、スリープ解除と自動起動の設定まで一緒に行います</small>","inst.r2.p":"₩1,200,000",
- "inst.n":"どちらの方法でも、取引所APIキーはご自身で発行・入力します。運営者はキーを見ることも受け取ることもなく、キー入力中は画面共有を一時停止します。月額 ₩100,000 は設置費とは別です。",
  "risk.h":"先にお読みください",
  "risk1":"無期限先物とレバレッジ取引は短時間で大きな損失が出ることがあり、入れたお金をすべて失う可能性があります。",
  "risk2":"利益を保証しません。配信や過去の記録は将来の結果を示すものではありません。",
- "risk3":"約定価格・手数料・残高・注文時刻の違いにより、あなたの結果は配信の記録と異なります。",
  "risk4":"お住まいの国で暗号資産デリバティブ取引とその取引所の利用が認められているかは、ご自身で確認してください。認められていない場合は利用できません。",
  "risk5":"19歳以上の方のみお申し込みいただけます。",
  "faq.h":"よくある質問",
- "q1":"PCの電源が切れていたら?","a1":"新規エントリーはしません。すでに取引所に置いた利確・損切り注文はそのまま残ります。",
- "q2":"半自動でもPCをつけておく必要がありますか?","a2":"ありません。価格の監視と通知はサーバーが行います。スマホの Telegram だけで使えます。",
- "q3":"配信で判断をすべて見せているのに、契約が必要ですか?","a3":"配信は誰でも見られます。全自動は、深夜1時の判断のように自分では守りにくい時刻の注文を代わりに実行します。",
- "q4":"どの取引所を使いますか?","a4":"ご本人名義の取引所口座を使います。対応取引所の一覧は、公開時に事前登録の方へ先にお知らせします。",
- "q5":"受け取ったシグナルを他の人と共有できますか?","a5":"できません。シグナルは利用者ごとにごくわずかに異なることがあり、外に漏れると誰のものか分かります。違反すると契約が解除されることがあります。",
- "q6":"契約をやめるとどうなりますか？","a6":"次の判断からシグナルが届かないので、新規エントリーはしません。取引所に置いた利確・損切り注文は残るため、残ったポジションはご自身で管理するか、実行プログラムの「すべて決済」ボタンで決済してください。半自動は通知が止まります。",
+ "q1":"通知価格は誰が設定しますか？","a1":"ご自身で設定します。通知を受け取った後、取引するかどうかの判断と注文もご自身で行います。",
+ "q2":"1銘柄の選択はどこに適用されますか？","a2":"運営者の取引ニュースに適用されます。価格アラートはダッシュボードで銘柄ごとに設定できます。",
+ "q3":"取引ニュースには何が含まれますか？","a3":"運営者自身のポジションを全決済した後、その取引の記録をお伝えします。今後の売買時期や価格の推奨は行いません。",
  "ap.h":"事前登録","ap.p":"公開のお知らせはメールでお届けします。現在、支払いは受け付けていません。",
- 
  "ap.age":"19歳以上の方のみお申し込みいただけます。",
- 
- "ft.1":"Crypto Battle LIVE 運営:AutoFutures(個人開発)","ft.2":"このページは特定の投資を勧誘するものではありません。"
+ "ft.1":"Crypto Battle LIVE 運営:AutoFutures(個人開発)","ft.2":"このページは特定の投資を勧誘するものではありません。",
+ "hero.plan":"月額料金",
+ "price.month":"₩30,000",
+ "hero.plan.desc":"価格アラートと1銘柄の取引ニュース",
+ "hero.setup":"初回設定費",
+ "hero.setup.price":"リモート ₩300,000・対面 ₩1,000,000",
+ "hero.setup.desc":"価格アラートの初期設定をサポートします。",
+ "price.remote.label":"リモート設定（初回のみ）",
+ "price.remote":"₩300,000",
+ "price.inperson.label":"対面設定（初回のみ）",
+ "price.inperson":"₩1,000,000",
+ "d.hit":"設定価格に到達",
+ "d.watch":"設定した価格を監視中",
+ "news.h":"運営者の取引ニュース",
+ "news.p":"お申し込み時にBTC、ETH、XRP、SOL、DOGE、BNBから1銘柄を選びます。その銘柄の運営者自身のポジションがすべて決済された後に、約定時刻と結果をお伝えします。同じ銘柄を選んだ購読者には同じ内容を配信します。",
+ "news.example":"記事サンプル・架空の取引",
+ "news.example.h":"BTCのポジションを全決済",
+ "news.example.p":"運営者は韓国時間14時10分にBTCのポジションを全決済しました。この記録は決済の完了後に作成しました。",
+ "ap.coin":"ニュースを受け取る銘柄（1つ）",
+ "ap.choose":"銘柄を選択",
+ "ap.subject":"[Crypto Battle LIVE] 事前登録"
 },
 zh:{
  "ap.addr":"收件邮箱",
- "ap.mail":"通过邮件预约登记",
+ "ap.mail":"撰写预约邮件",
  "ap.s3":"运营方不会主动私信你，也不会私下要求转账。这类联系都是冒充。",
- "ap.s2":"上线时间和注册方式会回复到你的邮箱。你的邮箱只用于上线通知，如需删除，我们会立即删除。",
- "ap.s1":"点击下方按钮，或发送“预约登记”到下方邮箱即可。请写明你感兴趣的方案（半自动或全自动）。",
+ "ap.s2":"你的邮箱用于接收上线通知。如你提出删除请求，我们将删除该地址。",
+ "ap.s1":"邮件应用打开后，请发送已填入所选币种的邮件。若自行撰写，请在邮件中注明一种币。",
  "d4.close":"关闭",
  "d4.msg":"消息",
  "d4.today":"今天",
  "d4.bot":"机器人",
- "d.nextline":"下次判断 17:00 KST(2 小时 28 分钟后)",
  "d3.today":"今日提醒 7 条",
  "d3.hit":"已触及入场价",
  "d3.near":"接近入场价",
  "d3.wait":"等待",
  "d3.coins":"6 个币种",
  "d3.title":"监控板",
- "d2.r3":"判断时间提醒",
+ "d2.r3":"ETH 达到设定价格",
  "d2.r2":"BTC 触及入场价",
- "d2.r1":"BTC 距入场价 1% 以内",
+ "d2.r1":"SOL 达到设定价格",
  "d2.recent":"最近提醒",
  "d2.dash":"仪表盘",
  "d2.tg":"Telegram",
  "d2.where":"提醒发送到",
  "d2.set":"我的设置",
  "d2.mark":"提醒",
- "d2.dec":"判断",
  "d2.tf3":"4小时",
  "d2.tf2":"1小时",
  "d2.tf1":"15分钟",
@@ -1154,7 +991,7 @@ zh:{
  "d1.wall":"城墙",
  "d1.base":"敌方大本营",
  "d1.alert":"提醒已开 · 中",
- "d1.mode":"半自动 · 监控我的价格",
+ "d1.mode":"我的价格提醒",
  "d.c4":"手机型：通过 Telegram 接收提醒(短、中、长三种长度)，在同一对话里点按钮即可打开仪表盘。",
  "d.c3":"监控板型：一屏查看多个币种。价格接近你的入场价时，卡片边框会变色。",
  "d.c2":"图表型：在 K 线图上画出你的入场、止盈、止损线，价格触及的位置会留下提醒标记。",
@@ -1164,89 +1001,65 @@ zh:{
  "d.t2":"图表型",
  "d.t1":"战场型",
  "d.tabs":"仪表盘样式",
- "meta.title":"Crypto Battle LIVE | 半自动与全自动预约登记",
- "meta.desc":"在自己的交易所账户中使用 Crypto Battle LIVE 自动交易的两种方式。半自动每月 ₩10,000，全自动每月 ₩100,000 另加一次性安装费。即将上线，接受预约登记。",
+ "meta.title":"Crypto Battle LIVE | 价格提醒与运营者成交简报",
+ "meta.desc":"接收自设价格的到价提醒，并从六种币中选择一种接收运营者成交简报。月费₩30,000，另收一次性安装费。现开放预约。",
  "brand":"Crypto Battle LIVE",
- "nav.compare":"对比","nav.apply":"预约登记",
+ "nav.compare":"价格","nav.apply":"预约登记",
  "hero.status":"即将上线。目前只接受预约登记。",
- "hero.h1":"战场在直播里看，<br>账户怎么用，你来选。",
- "hero.lead":"如果你在 Crypto Battle LIVE 看过自动交易每天在韩国时间 01:00、09:00、17:00 做判断，那么在自己的交易所账户中使用它有两种方式。",
- "p.semi":"半自动","p.full":"全自动",
- "hero.semi.price":"每月 ₩10,000<small>约 US$7</small>",
- "hero.semi.desc":"按币种预先设定入场和平仓价格，价格触及时通知你。由你自己下单。",
- "hero.full.price":"每月 ₩100,000<small>约 US$73，安装费另计：远程 ₩700,000，当面 ₩1,200,000</small>",
- "hero.full.desc":"你电脑上的执行程序接收定时判断信号，在你的交易所账户中下单。",
- "cta.apply":"预约登记","cta.compare":"详细对比两种方式",
+ "hero.h1":"自行设定的价格提醒，<br>运营者的成交简报",
+ "hero.lead":"行情达到你设定的价格时会收到提醒。选定一种币后，可收到运营者本人在该币种仓位全部平仓后发布的成交记录。",
+ "cta.apply":"预约登记","cta.compare":"查看价格",
  "hero.alt":"Crypto Battle LIVE 直播的战场背景插画",
- "cd.next":"下次判断","cd.left":"剩余","cd.kst":"韩国时间","cd.mine":"你的时间",
  "hero.cap":"Crypto Battle LIVE 直播背景插画",
- "cue.h":"每天三次，固定时间判断",
- "cue.p":"判断时间为韩国时间(KST)01:00、09:00、17:00。下面按时间顺序列出每次判断前后，直播和两种产品中发生的事。",
- "cue.c0":"时间点","cue.c1":"直播",
- "cue.r1.t":"判断前 5 分钟","cue.r1.a":"开始倒计时","cue.r1.b":"判断时间提醒(如已开启)","cue.r1.c":"执行程序连接中继服务器，确认订阅状态",
- "cue.r2.t":"整点","cue.r2.a":"公布各币种判断结果","cue.r2.b":"在直播中查看判断结果","cue.r2.c":"接收带签名的信号并验证，在你设定的上限内下单",
- "cue.r3.t":"下单之后","cue.r3.a":"战场上显示入场、止盈、止损","cue.r3.c":"立即在交易所挂好止盈、止损单。电脑关机也会保留",
- "cue.r4.t":"两次判断之间","cue.r4.a":"24 小时战场直播","cue.r4.b":"价格触及你设定的入场或平仓价时通知","cue.r4.c":"交易所上的止盈或止损成交时通知",
- "cue.r5.t":"收不到信号时","cue.r5.c":"不开新仓",
- "na":"不适用",
- "cmp.h":"两种方式对比","cmp.p":"最大的区别在于谁来判断、谁来下单。","cmp.item":"项目",
- "cmp.price":"价格",
- "cmp.price.a":"<strong>每月 ₩10,000</strong>约 US$7",
- "cmp.price.b":"<strong>每月 ₩100,000</strong>约 US$73，另付一次性安装费：远程 ₩700,000(约 US$510)或当面 ₩1,200,000(约 US$880)<span class=\"note\">订阅结束后，从下一次判断起停止发送信号。已挂在交易所的止盈、止损单会保留。</span>",
- "cmp.decide":"谁来判断","cmp.decide.a":"你自己。按币种预先设定入场和平仓价格","cmp.decide.b":"运营方服务器上的自动交易引擎定时判断",
- "cmp.order":"谁来下单","cmp.order.a":"你自己手动","cmp.order.b":"你电脑上的执行程序自动下单",
- "cmp.key":"交易所 API 密钥","cmp.key.a":"不需要","cmp.key.b":"只保存在你的电脑上。关闭提现权限并限制 IP，不会发给运营方",
- "cmp.install":"安装","cmp.install.a":"无需安装。网页应用可在 Telegram 内打开，也可添加到手机主屏幕","cmp.install.b":"我们通过远程或当面为你安装 Windows 或 Mac 版执行程序。判断时间电脑需要开机",
- "cmp.alert":"通知","cmp.alert.a":"Telegram 或仪表盘，长度可选短、中、长","cmp.alert.b":"半自动通知之外，还有下单、成交、平仓通知",
- "cmp.login":"登录","cmp.login.a":"使用 Telegram 账号(无密码)","cmp.login.b":"Telegram 账号加单台设备访问密钥",
- "cmp.dash":"仪表盘","cmp.dash.a":"多种布局任选","cmp.dash.b":"与半自动相同",
- "semi.h":"半自动：替你盯住你设定的价格",
- "semi.p":"为每个币种写下入场价和平仓(止盈、止损)价，服务器 24 小时看行情，价格一触及就通知你。不会连接你的交易所账户，因此也不需要 API 密钥。",
+ "cmp.h":"服务价格","cmp.p":"月费包含价格提醒和运营者成交简报。可选远程或面对面安装，安装费只收一次。","cmp.item":"项目",
+ "cmp.price":"费用",
+ "semi.h":"达到你设定的价格时发出提醒",
+ "semi.p":"可按币种自行设置提醒价格。行情达到设定价格时，你会收到提醒。是否交易和如何下单由你自行决定。使用本服务无需交易所 API 密钥。",
  "semi.dash.h":"仪表盘有四种样式可选",
  "m.tp":"我的止盈","m.now":"现价","m.in":"我的入场","m.sl":"我的止损",
  "m.title2":"我的价格表","m.c.left":"距入场",
  "semi.mocknote":"示例画面。数字仅作说明，并非实时行情。",
- "m.app":"Crypto Battle 通知","m.len":"通知长度","m.rem":"判断时间提醒","m.edit":"修改价格",
+ "m.app":"Crypto Battle 通知","m.len":"通知长度","m.edit":"修改价格",
  "a.s":"短","a.m":"中","a.l":"长","a.bot":"Crypto Battle 通知",
  "a.s.b":"BTC 触及入场价 52,420",
  "a.m.b":"BTC 触及你设定的入场价 52,420<br>现价 52,431<br>距止盈 53,900:+2.8%<br>距止损 51,600:−1.6%",
- "a.l.b":"BTC 触及你设定的入场价 52,420<br>现价 52,431<br>距止盈 53,900:+2.8%<br>距止损 51,600:−1.6%<br>近 3 分钟成交：买入 58%，卖出 42%<br>下次直播判断 17:00 KST(5 小时 55 分钟后)",
+ "a.l.b":"BTC 达到我设定的入场价 52,420<br>现价 52,431<br>距我的止盈价 53,900 还有 +2.8%<br>距我的止损价 51,600 还有 −1.6%",
  "a.open":"打开仪表盘",
- "full.h":"全自动：判断在服务器，下单在你的电脑",
- "full.p":"直播中运行的自动交易引擎在定时做出判断后，只把结果(方向、投入比例、杠杆、止盈、止损)加上签名发送到中继服务器。你电脑上的执行程序取回信号，在你的交易所账户中下单。判断规则和依据不会发送。",
- "f.ours":"运营方","f.mine":"你这边",
- "f1.t":"运营方引擎","f1.d":"判断规则不会离开这里",
- "f2.t":"中继服务器","f2.d":"只负责确认订阅和传递信号，没有策略代码",
- "f3.t":"你电脑上的执行程序","f3.d":"验证签名、套用你的上限、下单。交易所密钥只在这里",
- "f4.t":"你的交易所账户","f4.d":"止盈、止损单挂在交易所，电脑关机也会保留",
- "full.ctl.h":"由你决定的设置",
- "ctl1":"投入比例上限(相对余额)","ctl2":"杠杆上限","ctl3":"目标币种","ctl4":"开启与关闭","ctl5":"“全部平仓”按钮，一次平掉你的所有仓位",
- "inst.h":"安装方式二选一",
- "inst.c0":"方式","inst.c1":"安装费(一次性)",
- "inst.r1":"远程安装<small>通过屏幕共享安装执行程序，一起完成上限设置并确认第一次判断</small>","inst.r1.p":"₩700,000",
- "inst.r2":"当面安装<small>见面后直接在你的电脑上安装，并一起设置关闭休眠和开机自启</small>","inst.r2.p":"₩1,200,000",
- "inst.n":"无论哪种方式，交易所 API 密钥都由你自己创建和输入。运营方不会查看或接收密钥，输入密钥时会暂停屏幕共享。每月 ₩100,000 订阅费与安装费分开收取。",
  "risk.h":"请先阅读",
  "risk1":"永续合约和杠杆交易可能在短时间内造成巨大亏损，可能亏掉全部投入资金。",
  "risk2":"不保证盈利。直播和过去的记录不代表未来结果。",
- "risk3":"由于成交价格、手续费、余额大小和下单时间不同，你的结果会与直播记录不同。",
  "risk4":"请自行确认你所在的国家或地区是否允许加密资产衍生品交易和使用该交易所。不允许的，不能使用本服务。",
  "risk5":"仅限年满 19 岁人士登记。",
  "faq.h":"常见问题",
- "q1":"电脑关机会怎样？","a1":"不会开新仓。已经挂在交易所的止盈、止损单会保留。",
- "q2":"半自动也需要电脑开机吗？","a2":"不需要。价格监控和通知由服务器完成，手机上有 Telegram 就够了。",
- "q3":"直播已经公开所有判断，为什么还要订阅？","a3":"直播任何人都能看。全自动会在你自己难以守住的时间替你下单，例如凌晨 1 点的判断。",
- "q4":"用哪个交易所？","a4":"使用你本人名下的交易所账户。支持的交易所列表会在上线时优先通知预约用户。",
- "q5":"可以把收到的信号分享给别人吗？","a5":"不可以。每位用户收到的信号可能略有不同，泄露后可以查到来源。违反者可能被终止服务。",
- "q6":"停止订阅会怎样？","a6":"从下一次判断起不再收到信号，因此不会开新仓。已挂在交易所的止盈、止损单会保留，剩下的仓位请自己管理，或用执行程序的“全部平仓”按钮平仓。半自动则停止通知。",
+ "q1":"由谁设定提醒价格？","a1":"由你自行设置。收到提醒后，是否交易及如何下单也由你自行决定。",
+ "q2":"选定的一种币适用于哪项服务？","a2":"适用于运营者成交简报。价格提醒可在面板中按币种分别设置。",
+ "q3":"成交简报包含哪些内容？","a3":"运营者本人将仓位全部平仓后，我们发布该笔交易的记录。简报不提供未来交易时间或价格建议。",
  "ap.h":"预约登记","ap.p":"上线消息会通过电子邮件通知。目前不收取任何费用。",
- 
  "ap.age":"仅限年满 19 岁人士登记。",
- 
- "ft.1":"Crypto Battle LIVE 由个人开发者 AutoFutures 运营。","ft.2":"本页面不推荐任何投资。"
+ "ft.1":"Crypto Battle LIVE 由个人开发者 AutoFutures 运营。","ft.2":"本页面不推荐任何投资。",
+ "hero.plan":"月费",
+ "price.month":"₩30,000",
+ "hero.plan.desc":"价格提醒及一种币的运营者成交简报",
+ "hero.setup":"首次安装费",
+ "hero.setup.price":"远程 ₩300,000 · 面对面 ₩1,000,000",
+ "hero.setup.desc":"我们协助完成价格提醒的初始设置。",
+ "price.remote.label":"远程安装（一次性）",
+ "price.remote":"₩300,000",
+ "price.inperson.label":"面对面安装（一次性）",
+ "price.inperson":"₩1,000,000",
+ "d.hit":"达到设定价格",
+ "d.watch":"正在监测自设价格",
+ "news.h":"运营者成交简报",
+ "news.p":"申请时从 BTC、ETH、XRP、SOL、DOGE、BNB 中选择一种。运营者本人在该币种的仓位全部平仓后，我们汇报成交时间和结果。选择同一种币的订阅者收到相同的简报。",
+ "news.example":"简报示例 · 虚构交易",
+ "news.example.h":"BTC 仓位已全部平仓",
+ "news.example.p":"运营者于韩国时间 14:10 将 BTC 仓位全部平仓。本简报撰写于平仓完成之后。",
+ "ap.coin":"选择接收简报的一种币",
+ "ap.choose":"请选择一种币",
+ "ap.subject":"[Crypto Battle LIVE] 预约登记"
 }
 };
-var KO = {"cd.kst":"한국시간","cd.mine":"내 시간"};
+var KO = {"ap.subject":"[코인 전장 LIVE] 사전 신청"};
 var LANGS = ["ko","en","ja","zh"];
 var nodes = document.querySelectorAll("[data-i18n]");
 nodes.forEach(function(el){ KO[el.getAttribute("data-i18n")] = el.innerHTML; });
@@ -1268,15 +1081,22 @@ function loadJaFont(){
   document.head.appendChild(l);
 }
 
-function labelTables(){
-  ["table.cue","table.cmp"].forEach(function(sel){
-    var tb = document.querySelector(sel); if (!tb) return;
-    var heads = Array.prototype.map.call(tb.querySelectorAll("thead th"), function(th){ return th.textContent.trim(); });
-    tb.querySelectorAll("tbody tr").forEach(function(tr){
-      Array.prototype.forEach.call(tr.children, function(cell, i){ if (cell.tagName === "TD") cell.setAttribute("data-label", heads[i] || ""); });
-    });
-  });
+var applyForm = document.getElementById("applyForm");
+var newsCoin = document.getElementById("newsCoin");
+var mailRecipient = applyForm.getAttribute("action");
+
+function updateApplyAction(){
+  var subject = encodeURIComponent(t("ap.subject"));
+  var body = encodeURIComponent(t("ap.coin") + ": " + newsCoin.value + "\r\n");
+  applyForm.action = mailRecipient + "?subject=" + subject + "&body=" + body;
 }
+
+newsCoin.addEventListener("change", updateApplyAction);
+applyForm.addEventListener("submit", function(event){
+  event.preventDefault();
+  updateApplyAction();
+  window.location.href = applyForm.action;
+});
 
 function setLang(l){
   if (LANGS.indexOf(l) < 0) l = "ko";
@@ -1290,8 +1110,7 @@ function setLang(l){
   document.title = t("meta.title");
   metaDesc.setAttribute("content", t("meta.desc"));
   document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
-  labelTables();
-  tick();
+  updateApplyAction();
   try { localStorage.setItem("cb_lang", l); } catch(e) {}
 }
 
@@ -1302,31 +1121,6 @@ document.querySelectorAll(".langs button").forEach(function(b){
     try { var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(null, "", u); } catch(e) {}
   });
 });
-
-/* 다음 판단 시각 (한국시간 01·09·17시) */
-var HOURS = [1, 9, 17], KST = 9 * 3600e3;
-function nextDecision(now){
-  var k = new Date(now + KST), y = k.getUTCFullYear(), m = k.getUTCMonth(), d = k.getUTCDate();
-  for (var day = 0; day < 2; day++) for (var i = 0; i < HOURS.length; i++){
-    var ts = Date.UTC(y, m, d + day, HOURS[i]) - KST;
-    if (ts > now) return { ts: ts, h: HOURS[i] };
-  }
-}
-function pad(n){ return (n < 10 ? "0" : "") + n; }
-var elTime = document.getElementById("cdTime"), elLocal = document.getElementById("cdLocal"), elLeft = document.getElementById("cdLeft");
-var sameTz = new Date().getTimezoneOffset() === -540;
-function tick(){
-  var now = Date.now(), nd = nextDecision(now), s = Math.max(0, Math.floor((nd.ts - now) / 1000));
-  elTime.textContent = pad(nd.h) + ":00";
-  var loc = "";
-  if (!sameTz){
-    var dt = new Date(nd.ts);
-    loc = ", " + t("cd.mine") + " " + pad(dt.getHours()) + ":" + pad(dt.getMinutes());
-  }
-  elLocal.textContent = "(" + t("cd.kst") + loc + ")";
-  elLeft.textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60);
-}
-setInterval(tick, 1000);
 
 /* 첫 언어: 주소 ?lang= → 지난 선택 → 브라우저 언어 */
 var start = "ko";
