@@ -604,7 +604,7 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <h2 data-i18n="news.h">운영자 체결 소식</h2>
     <p class="sub" data-i18n="news.p">가입할 때 BTC·ETH·XRP·SOL·DOGE·BNB 중 1종을 고릅니다. 한국시간 매시 5분부터 직전 한 시간에 운영자가 해당 코인 포지션을 전량 청산한 건수를 텔레그램으로 보냅니다. 예를 들어 14:00~14:59에 확인된 청산은 15:05부터 발송합니다. 청산이 없는 시간에는 소식을 보내지 않습니다. 내가 설정한 가격 알림은 이 시간표와 별개입니다.</p>
-    <p class="fine" data-i18n="news.game">방송에서는 후원으로 병사를 증원하거나 모의 원정대에 참여할 수 있습니다. 익절·손절 미션이 목표액에 도달하면 운영자가 해당 실계좌 포지션을 직접 청산합니다. 참가자에게 거래 손익을 배분하지 않습니다.</p>
+    <p class="fine" data-i18n="news.game">후원으로 원군을 보내거나 모의 원정대에 참여할 수 있습니다. 자동청산이 연결된 방송에서 후원 메시지에 ‘BTC 익절’ 또는 ‘BTC 손절’처럼 종목과 미션을 적으세요. 해당 종목 평가이익 또는 평가손실 절댓값의 3배(최소 5만원, 천원 단위 올림)가 모이면 운영자 실계좌의 해당 포지션만 전량 시장가 청산을 요청합니다. 화면에는 후원액과 거래소가 확인한 체결 손익이 따로 표시됩니다. 거래손익은 운영자에게 귀속됩니다.</p>
     <h3 id="historyTitle" data-i18n="history.h">실제 일별 청산 기록</h3>
     <p class="sub" data-i18n="history.p">최근 30일 중 운영자 계좌에서 전량 청산이 확인된 날짜만 표시합니다. 코인별 확인 건수를 한국시간으로 집계했습니다.</p>
     <table class="fee history-table" aria-labelledby="historyTitle">
@@ -884,7 +884,7 @@ en:{
  "price.inperson":"₩1,000,000",
  "d.hit":"Target price reached",
  "d.watch":"Monitoring my prices",
- "news.game":"On stream, supporters can send reinforcements or join a simulated expedition. When a take-profit or stop-loss mission reaches its funding goal, the operator manually closes the corresponding real position. Participants receive no share of trading gains or losses.",
+ "news.game":"Send reinforcements or join a simulated expedition. When auto-close is online, name the coin and mission in your donation, e.g. “BTC TP” or “BTC SL”. The target is 3× the absolute open profit or loss, with a KRW 50,000 floor, rounded up to the next KRW 1,000. At the matching target, the system requests a market close of that entire position in the operator’s account. The broadcast shows donations and exchange-confirmed trading P/L separately. Trading gains and losses belong to the operator.",
  "news.h":"Operator trade news",
  "news.p":"Choose one coin at sign-up: BTC, ETH, XRP, SOL, DOGE, or BNB. Starting five minutes past each hour (Korea time), Telegram reports how many positions the operator fully closed in that coin during the previous hour. For example, closures from 14:00 to 14:59 are reported from 15:05. Hours with no closures generate no message. Your own price alerts run separately.",
  "ap.coin":"Coin for trade news",
@@ -998,7 +998,7 @@ ja:{
  "price.inperson":"₩1,000,000",
  "d.hit":"設定価格に到達",
  "d.watch":"設定した価格を監視中",
- "news.game":"配信では、応援で援軍を送ったり、模擬遠征に参加したりできます。利確・損切りミッションの応援額が目標に達すると、運営者が実口座の該当ポジションを手動で決済します。取引の損益は参加者に分配されません。",
+ "news.game":"応援で援軍を送ったり、模擬遠征に参加できます。自動決済が接続中の配信では、応援メッセージに銘柄と指示を入力します。例は「BTC TP」（利確）または「BTC SL」（損切り）です。目標は該当ポジションの含み益または含み損の絶対額の3倍で、最低5万ウォン、千ウォン単位で切り上げます。条件を満たすと運営者口座の該当ポジションに全量の成行決済注文を出します。応援額と約定確認後の取引損益は別々に表示され、取引損益は運営者に帰属します。",
  "news.h":"運営者の取引ニュース",
  "news.p":"登録時にBTC・ETH・XRP・SOL・DOGE・BNBから1銘柄を選びます。韓国時間の毎時5分以降、直前の1時間に運営者がその銘柄のポジションを全決済した件数をTelegramでお知らせします。たとえば14:00〜14:59の決済は15:05以降に配信します。全決済が0件の時間帯は配信しません。ご自身で設定した価格アラートは別途作動します。",
  "ap.coin":"ニュースを受け取る銘柄（1つ）",
@@ -1112,7 +1112,7 @@ zh:{
  "price.inperson":"₩1,000,000",
  "d.hit":"达到设定价格",
  "d.watch":"正在监测自设价格",
- "news.game":"直播中，观众可以通过赞助派出援军或参加模拟远征。止盈或止损任务达到赞助目标后，运营者会手动平掉实盘账户中的对应仓位。参与者不分享交易盈亏。",
+ "news.game":"观众可以赞助援军或参加模拟远征。自动平仓已连接时，请在赞助留言中填写币种与任务，例如“BTC TP”（止盈）或“BTC SL”（止损）。目标为对应仓位浮盈或浮亏绝对值的3倍，最低5万韩元，向上取整至千韩元。条件满足时，系统仅对运营者账户中的该仓位提交全额市价平仓单。直播分别显示赞助金额和交易所确认的成交盈亏，交易盈亏归运营者。",
  "news.h":"运营者成交简报",
  "news.p":"注册时从 BTC、ETH、XRP、SOL、DOGE、BNB 中选择一种币。按韩国时间，每小时第 5 分钟起，通过 Telegram 发送上一小时运营者在该币种全部平仓的次数。例如，14:00 至 14:59 的平仓记录从 15:05 起发送。没有平仓记录的小时不发送简报。您自行设置的价格提醒单独运行。",
  "ap.coin":"选择接收简报的一种币",
