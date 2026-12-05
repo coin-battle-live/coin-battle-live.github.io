@@ -598,8 +598,8 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <h2 data-i18n="ap.h">사전 신청</h2>
     <p class="sub" data-i18n="ap.p">출시 소식은 이메일로 알려 드립니다. 지금은 결제를 받지 않습니다.</p>
-    <a class="btn" data-telegram-contact href="https://t.me/coinbattlelive_alerts_bot?start=contact_ko" aria-describedby="applyTelegramHelp" data-i18n="contact.telegram">텔레그램 1:1 문의</a>
-    <p class="fine" id="applyTelegramHelp" data-i18n="contact.telegramStatus">텔레그램에서 시작을 누르고 문의를 남겨 주세요. 운영자 답변은 같은 대화로 옵니다.</p>
+    <a class="btn" href="https://t.me/shinsenseang" aria-describedby="applyTelegramHelp" data-i18n="contact.telegram">텔레그램 1:1 문의</a>
+    <p class="fine" id="applyTelegramHelp" data-i18n="contact.telegramStatus">텔레그램에서 운영자에게 바로 메시지를 보낼 수 있습니다.</p>
     <form class="apply-form" id="applyForm" action="mailto:shinsenseang@gmail.com">
       <label for="newsCoin" data-i18n="ap.coin">소식을 받을 코인 1종</label>
       <select id="newsCoin" name="coin" required>
@@ -624,11 +624,11 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <h2 data-i18n="contact.h">문의</h2>
     <div class="contact-links">
-      <a data-telegram-contact href="https://t.me/coinbattlelive_alerts_bot?start=contact_ko" data-i18n="contact.telegram">텔레그램 1:1 문의</a>
+      <a href="https://t.me/shinsenseang" data-i18n="contact.telegram">텔레그램 1:1 문의</a>
       <a href="mailto:shinsenseang@gmail.com" data-i18n="contact.email">이메일 문의</a>
     </div>
     <p class="fine">shinsenseang@gmail.com</p>
-    <p class="fine" data-i18n="contact.telegramStatus">텔레그램에서 시작을 누르고 문의를 남겨 주세요. 운영자 답변은 같은 대화로 옵니다.</p>
+    <p class="fine" data-i18n="contact.telegramStatus">텔레그램에서 운영자에게 바로 메시지를 보낼 수 있습니다.</p>
   </div>
 </section>
 </main>
@@ -776,7 +776,7 @@ en:{
  "ret.pp":" pp",
  "ret.closes":"{n} full closes confirmed",
  "ret.aria":"Line chart of cumulative return and bar chart of daily returns. From {a} to {b}, cumulative {c}. {up} up days, {down} down days. The numbers are also in the table below.",
- "contact.telegramStatus":"Tap Start in Telegram and send your question. The operator will reply in the same chat.",
+ "contact.telegramStatus":"Message the operator directly on Telegram.",
  "contact.h":"Contact",
  "contact.telegram":"Telegram 1-to-1 support",
  "contact.email":"Email support",
@@ -924,7 +924,7 @@ ja:{
  "ret.pp":"%pt",
  "ret.closes":"全決済確認 {n}件",
  "ret.aria":"累積収益率の折れ線グラフと日次収益率の棒グラフ。{a}から{b}までの累積は{c}。利益の日{up}日、損失の日{down}日。数値は下の表でも確認できます。",
- "contact.telegramStatus":"Telegramで「開始」を押し、お問い合わせ内容をお送りください。運営者が同じチャットで返信します。",
+ "contact.telegramStatus":"Telegramで運営者に直接メッセージを送れます。",
  "contact.h":"お問い合わせ",
  "contact.telegram":"Telegramで個別に問い合わせる",
  "contact.email":"メールで問い合わせる",
@@ -1072,7 +1072,7 @@ zh:{
  "ret.pp":"pp",
  "ret.closes":"确认全部平仓 {n} 笔",
  "ret.aria":"累计收益率折线图和每日收益率柱状图。{a}至{b}累计{c}。盈利{up}天，亏损{down}天。数字也可在下方表格中查看。",
- "contact.telegramStatus":"在 Telegram 中点击“开始”，然后发送您的问题。运营者会在同一对话中回复。",
+ "contact.telegramStatus":"可在 Telegram 上直接给运营者发送消息。",
  "contact.h":"联系我们",
  "contact.telegram":"Telegram 一对一咨询",
  "contact.email":"邮件咨询",
@@ -1458,11 +1458,6 @@ function setLang(l){
   if (LANGS.indexOf(l) < 0) l = "ko";
   cur = l;
   document.documentElement.lang = l;
-  document.querySelectorAll("[data-telegram-contact]").forEach(function(link){
-    var target = new URL(link.href);
-    target.searchParams.set("start", "contact_" + l);
-    link.href = target.href;
-  });
   if (l === "ja") loadJaFont();
   nodes.forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n")); });
   document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
