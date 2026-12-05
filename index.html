@@ -284,11 +284,15 @@ h3{font-size:19px;line-height:1.4;margin:52px 0 16px}
 .mc .prow2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;font-size:14px}
 .mc .prow2 .seg{width:190px}
 
-/* 체결 소식 예시 */
-.news-example{max-width:640px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:18px 0}
-.news-example .fine{margin:0 0 8px;color:var(--navy);font-weight:600}
-.news-example h3{margin:0 0 8px}
-.news-example p:last-child{margin:0;color:var(--ink2)}
+/* 일별 청산 기록 */
+.history-table{max-width:760px;font-variant-numeric:tabular-nums}
+.history-table tbody th{white-space:nowrap}
+.history-table td.history-breakdown{text-align:left;font-weight:400;color:var(--ink2)}
+.history-count{display:inline-block;white-space:nowrap;margin-right:.75em}
+.history-count b{color:var(--ink)}
+@media (max-width:430px){
+  .history-table th,.history-table td{padding:10px 8px}
+}
 
 /* 사전 신청 이메일 */
 .apply-form{max-width:600px}
@@ -372,6 +376,7 @@ footer p{margin:0 0 6px}
     <div class="cta">
       <a class="btn" href="#apply" data-i18n="cta.apply">사전 신청하기</a>
       <a class="link" href="#compare" data-i18n="cta.compare">이용 요금 보기</a>
+      <a class="link" href="#news" data-i18n="history.link">실제 청산 기록</a>
     </div>
   </div>
   <figure class="hero-fig">
@@ -589,11 +594,18 @@ footer p{margin:0 0 6px}
   <div class="wrap">
     <h2 data-i18n="news.h">운영자 체결 소식</h2>
     <p class="sub" data-i18n="news.p">BTC, ETH, XRP, SOL, DOGE, BNB 중 신청할 때 고른 1종의 소식을 받습니다. 운영자 본인 거래에서 포지션 청산이 끝난 뒤, 체결 시각과 결과를 사실 위주로 정리합니다. 같은 코인을 선택한 구독자에게는 같은 내용을 전합니다.</p>
-    <article class="news-example" aria-labelledby="news-example-title">
-      <p class="fine" data-i18n="news.example">기사 형식 예시 · 가상 기록</p>
-      <h3 id="news-example-title" data-i18n="news.example.h">BTC 포지션 청산 완료</h3>
-      <p data-i18n="news.example.p">운영자는 한국시간 14:10에 BTC 포지션 청산을 마쳤습니다. 이 기록은 전체 청산이 끝난 뒤 작성했습니다.</p>
-    </article>
+    <h3 id="historyTitle" data-i18n="history.h">실제 일별 청산 기록</h3>
+    <p class="sub" data-i18n="history.p">최근 30일 중 운영자 계좌에서 전량 청산이 확인된 날짜만 표시합니다. 코인별 확인 건수를 한국시간으로 집계했습니다.</p>
+    <table class="fee history-table" aria-labelledby="historyTitle">
+      <thead><tr><th scope="col" data-i18n="history.day">날짜 (KST)</th><th scope="col" data-i18n="history.coins">코인별 건수</th><th scope="col" data-i18n="history.total">합계</th></tr></thead>
+      <tbody>
+      <!-- BEGIN VERIFIED HISTORY -->
+        <tr><th scope="row"><time datetime="2026-12-05">2026-12-05</time></th><td class="history-breakdown"><span class="history-count">BTC <b>1</b></span> <span class="history-count">ETH <b>1</b></span> <span class="history-count">XRP <b>1</b></span> <span class="history-count">SOL <b>1</b></span> <span class="history-count">DOGE <b>1</b></span> <span class="history-count">BNB <b>1</b></span></td><td>6</td></tr>
+        <tr><th scope="row"><time datetime="2026-11-21">2026-11-21</time></th><td class="history-breakdown"><span class="history-count">ETH <b>1</b></span> <span class="history-count">DOGE <b>1</b></span></td><td>2</td></tr>
+      <!-- END VERIFIED HISTORY -->
+      </tbody>
+    </table>
+    <p class="fine"><span data-i18n="history.updated">집계일</span> <time id="historyDate" datetime="2026-12-05">2026-12-05</time></p>
   </div>
 </section>
 
@@ -744,6 +756,13 @@ tabs.forEach(function(t, i){
 });
 var T = {
 en:{
+ "history.link":"Verified trade history",
+ "history.h":"Daily record of confirmed position closes",
+ "history.p":"The table shows dates in the past 30 days when a full close was confirmed in the operator’s account. Counts are grouped by coin and date in Korea time.",
+ "history.day":"Date (KST)",
+ "history.coins":"By coin",
+ "history.total":"Total",
+ "history.updated":"Compiled on",
  "ap.addr":"Email",
  "ap.mail":"Compose registration email",
  "ap.s3":"We never message you first or ask for money in a private message. Anyone who does is an impersonator.",
@@ -841,14 +860,18 @@ en:{
  "d.watch":"Monitoring my prices",
  "news.h":"Operator trade news",
  "news.p":"At sign-up, choose one of BTC, ETH, XRP, SOL, DOGE, or BNB. After the operator has fully closed a position in that coin, we report the execution time and outcome. Subscribers who choose the same coin receive the same report.",
- "news.example":"Sample report · fictional trade",
- "news.example.h":"BTC position fully closed",
- "news.example.p":"The operator closed the entire BTC position at 14:10 Korea time. This report was written after the position had been fully closed.",
  "ap.coin":"Coin for trade news",
  "ap.choose":"Select a coin",
  "ap.subject":"[Crypto Battle LIVE] Pre-registration"
 },
 ja:{
+ "history.link":"確認済みの決済記録",
+ "history.h":"日別の決済確認記録",
+ "history.p":"過去30日間に運営者の口座で全決済を確認できた日を掲載しています。銘柄別の件数を韓国時間で集計しています。",
+ "history.day":"日付（韓国時間）",
+ "history.coins":"銘柄別件数",
+ "history.total":"合計",
+ "history.updated":"集計日",
  "ap.addr":"送信先メール",
  "ap.mail":"事前登録メールを作成",
  "ap.s3":"運営者から個別メッセージで先に連絡したり、入金を求めたりすることはありません。そのような連絡はなりすましです。",
@@ -946,14 +969,18 @@ ja:{
  "d.watch":"設定した価格を監視中",
  "news.h":"運営者の取引ニュース",
  "news.p":"お申し込み時にBTC、ETH、XRP、SOL、DOGE、BNBから1銘柄を選びます。その銘柄の運営者自身のポジションがすべて決済された後に、約定時刻と結果をお伝えします。同じ銘柄を選んだ購読者には同じ内容を配信します。",
- "news.example":"記事サンプル・架空の取引",
- "news.example.h":"BTCのポジションを全決済",
- "news.example.p":"運営者は韓国時間14時10分にBTCのポジションを全決済しました。この記録は決済の完了後に作成しました。",
  "ap.coin":"ニュースを受け取る銘柄（1つ）",
  "ap.choose":"銘柄を選択",
  "ap.subject":"[Crypto Battle LIVE] 事前登録"
 },
 zh:{
+ "history.link":"已核实的平仓记录",
+ "history.h":"每日平仓确认记录",
+ "history.p":"表中仅列出最近30天内运营者账户确认全部平仓的日期。按币种和韩国时间的日期统计。",
+ "history.day":"日期（韩国时间）",
+ "history.coins":"各币种笔数",
+ "history.total":"合计",
+ "history.updated":"统计日期",
  "ap.addr":"收件邮箱",
  "ap.mail":"撰写预约邮件",
  "ap.s3":"运营方不会主动私信你，也不会私下要求转账。这类联系都是冒充。",
@@ -1051,9 +1078,6 @@ zh:{
  "d.watch":"正在监测自设价格",
  "news.h":"运营者成交简报",
  "news.p":"申请时从 BTC、ETH、XRP、SOL、DOGE、BNB 中选择一种。运营者本人在该币种的仓位全部平仓后，我们汇报成交时间和结果。选择同一种币的订阅者收到相同的简报。",
- "news.example":"简报示例 · 虚构交易",
- "news.example.h":"BTC 仓位已全部平仓",
- "news.example.p":"运营者于韩国时间 14:10 将 BTC 仓位全部平仓。本简报撰写于平仓完成之后。",
  "ap.coin":"选择接收简报的一种币",
  "ap.choose":"请选择一种币",
  "ap.subject":"[Crypto Battle LIVE] 预约登记"
