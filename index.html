@@ -2,31 +2,52 @@
 <html lang="ko">
 <head>
 <script>
-/* A single consented interaction, no input values, screen text, paths, or identifiers. */
+/* Anonymous page runs have no account, storage, URL or input data. The opt-in
+   member receipt follows its own path and never becomes an anonymous event. */
 (()=>{
   const n=38;
-  const match=/^#modu-use=([a-f0-9]{32})$/.exec(location.hash);
-  if(!match)return;
-  try{history.replaceState(history.state,'',location.pathname+location.search);}catch{return;}
-  const blocked=()=>navigator.webdriver||navigator.globalPrivacyControl||['1','yes'].includes(navigator.doNotTrack);
-  if(blocked()||window!==window.top)return;
-  const end=Date.now()+600000,ctrl=new AbortController();
+  const member=/^#modu-use=([a-f0-9]{32})$/.exec(location.hash);
+  const skip=location.hash==='#modu-skip';
+  if(member||skip){
+    try{history.replaceState(history.state,'',location.pathname+location.search);}catch{return;}
+  }
+  if(skip||(!member&&/^#modu-use/.test(location.hash)))return;
+  const blocked=()=>navigator.webdriver||navigator.globalPrivacyControl||['1','yes'].includes(navigator.doNotTrack)||
+    /headless|bot\b|crawler|spider|puppeteer|playwright|selenium/i.test(navigator.userAgent);
+  if(blocked()||window!==window.top||!globalThis.crypto?.getRandomValues)return;
+  const ctrl=new AbortController(),options={capture:true,signal:ctrl.signal};
   const done=()=>ctrl.abort();
+  const send=data=>void fetch('https://modubd.com/api/analytics/service-use',{method:'POST',credentials:'omit',
+    cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,
+    headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+  const visit=member?null:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  const via=document.referrer?'linked':'direct';
+  // Visible documents only. An anonymous nonce lives in memory for this one load.
+  let started=0;
+  const visible=()=>{
+    if(blocked()||document.visibilityState!=='visible'||document.prerendering)return false;
+    if(!started){
+      started=Date.now();
+      if(!member)send({n,visit,via,step:'view'});
+      setTimeout(done,member?600000:1800000);
+    }
+    return Date.now()-started<(member?600000:1800000);
+  };
   const task=event=>{
-    if(!event.isTrusted||document.visibilityState!=='visible'||blocked()||Date.now()>=end)return;
+    if(!event.isTrusted||!visible())return;
     const el=event.target.closest?.('button,a[href],[role="button"],select,input[type=submit],form');
     if(!el||el.closest('header,nav,footer,[role=navigation],[hidden],[aria-hidden=true],[disabled],[aria-disabled=true]'))return;
     if(event.type==='click'&&(el.matches('form,select')||event.button!==0))return;
     if(event.type==='change'&&!el.matches('select'))return;
     if(el.matches('a[href]')&&!/^https?:/.test(el.protocol))return;
     done();
-    void fetch('https://modubd.com/api/analytics/service-use',{method:'POST',credentials:'omit',cache:'no-store',
-      referrerPolicy:'no-referrer',redirect:'error',keepalive:true,headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({n,proof:match[1]})}).catch(()=>{});
+    send(member?{n,proof:member[1]}:{n,visit,via,step:'act'});
   };
-  for(const kind of ['click','change','submit'])document.addEventListener(kind,task,{capture:true,signal:ctrl.signal});
+  for(const kind of ['click','change','submit'])document.addEventListener(kind,task,options);
+  document.addEventListener('visibilitychange',visible,options);
+  document.addEventListener('prerenderingchange',visible,options);
   window.addEventListener('pagehide',done,{once:true,signal:ctrl.signal});
-  setTimeout(done,600000);
+  visible();
 })();
 </script>
 <meta charset="utf-8">
