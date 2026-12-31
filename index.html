@@ -1,6 +1,34 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>
+/* A single consented interaction, no input values, screen text, paths, or identifiers. */
+(()=>{
+  const n=38;
+  const match=/^#modu-use=([a-f0-9]{32})$/.exec(location.hash);
+  if(!match)return;
+  try{history.replaceState(history.state,'',location.pathname+location.search);}catch{return;}
+  const blocked=()=>navigator.webdriver||navigator.globalPrivacyControl||['1','yes'].includes(navigator.doNotTrack);
+  if(blocked()||window!==window.top)return;
+  const end=Date.now()+600000,ctrl=new AbortController();
+  const done=()=>ctrl.abort();
+  const task=event=>{
+    if(!event.isTrusted||document.visibilityState!=='visible'||blocked()||Date.now()>=end)return;
+    const el=event.target.closest?.('button,a[href],[role="button"],select,input[type=submit],form');
+    if(!el||el.closest('header,nav,footer,[role=navigation],[hidden],[aria-hidden=true],[disabled],[aria-disabled=true]'))return;
+    if(event.type==='click'&&(el.matches('form,select')||event.button!==0))return;
+    if(event.type==='change'&&!el.matches('select'))return;
+    if(el.matches('a[href]')&&!/^https?:/.test(el.protocol))return;
+    done();
+    void fetch('https://modubd.com/api/analytics/service-use',{method:'POST',credentials:'omit',cache:'no-store',
+      referrerPolicy:'no-referrer',redirect:'error',keepalive:true,headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({n,proof:match[1]})}).catch(()=>{});
+  };
+  for(const kind of ['click','change','submit'])document.addEventListener(kind,task,{capture:true,signal:ctrl.signal});
+  window.addEventListener('pagehide',done,{once:true,signal:ctrl.signal});
+  setTimeout(done,600000);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>코인 전장 LIVE | 가격 알림과 매일 아침 코인 뉴스레터</title>
