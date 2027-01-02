@@ -31,6 +31,22 @@
     const p=new URLSearchParams(location.search),medium=(p.get('utm_medium')||'').toLowerCase();
     if(p.has('gclid')||p.has('n_media')||/^(cpc|ppc|paid|paid_search|display|cpm|paid_social)$/.test(medium))return 'ad';
     if(medium==='email')return 'email';
+    const params=p;
+ const aiOrigin=()=>{
+  if(['gclid','gbraid','wbraid','n_media','n_campaign_type','NaPm','n_keyword','msclkid'].some(k=>params.has(k)))return '';
+  const m=String(params.get('utm_medium')||'').toLowerCase();
+  if(m&&!['referral','organic','ai','ai-search','ai_search','chat','llm','organic-search'].includes(m))return '';
+  const tag=String(params.get('utm_source')||'').toLowerCase();
+  let host='';try{const u=new URL(document.referrer);if(u.protocol==='https:'&&!u.password&&!u.username)host=u.hostname;}catch{}
+  const names={chatgpt:['chatgpt.com','www.chatgpt.com','chat.openai.com'],perplexity:['perplexity.ai','www.perplexity.ai'],claude:['claude.ai','www.claude.ai'],gemini:['gemini.google.com'],copilot:['copilot.microsoft.com'],grok:['grok.com','www.grok.com'],deepseek:['chat.deepseek.com']};
+  const find=v=>Object.keys(names).find(k=>names[k].includes(v))||'';
+  const refAI=find(host);
+  if(!tag)return refAI;
+  const tagged=Object.hasOwn(names,tag)?tag:find(tag);
+  return refAI&&refAI!==tagged?'':tagged;
+ };
+
+    const ai=aiOrigin();if(ai)return ai;
     let host='';try{host=new URL(document.referrer).hostname;}catch{}
     if(/(^|\.)naver\.com$/.test(host))return 'naver';
     if(/(^|\.)google\.(com|co\.kr|co\.jp)$/.test(host))return 'google';
